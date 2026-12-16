@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name tags</title>
+<style>
+  /* 8 name tags per A4 page (2 columns x 4 rows, each 90 x 55 mm). Print at 100%, no margins. */
+  :root { --bg:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --on-accent:#ffffff;
+          --display: system-ui, "Segoe UI", Arial, sans-serif; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e2e8f0; font-family: var(--display); }
+  .sheet { width: 210mm; height: 297mm; margin: 10px auto; background: #fff; padding: 11mm 15mm; display: grid;
+           grid-template-columns: repeat(2, 90mm); grid-template-rows: repeat(4, 55mm); gap: 0 0; break-after: page; }
+  .tag { border: .2mm dashed #94a3b8; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4mm; position: relative; overflow: hidden; }
+  .tag::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 9mm; background: var(--accent); }
+  .event { position: absolute; top: 0; left: 0; right: 0; height: 9mm; display: grid; place-items: center; color: var(--on-accent); font-size: 9pt; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+  .name { font-size: 26pt; font-weight: 800; line-height: 1.05; margin-top: 8mm; color: var(--ink); overflow-wrap: anywhere; }
+  .role { font-size: 11pt; color: var(--muted); margin-top: 2mm; }
+  @media print { body { background: none; } .sheet { margin: 0; } .tag { border-color: transparent; } }
+</style>
+</head>
+<body>
+<!-- ============ CONTENT: edit the event name and the list. One object per person. ============ -->
+<script>
+  const event = "[Event name]";
+  const people = [
+    { name: "[Guest name]", role: "[Role or table, optional]" },
+    { name: "[Guest name]", role: "" },
+    { name: "[Guest name]", role: "" },
+  ];
+</script>
+<div id="out"></div>
+<script>
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let html = "";
+  for (let i = 0; i < people.length; i += 8) {
+    html += '<section class="sheet">' + people.slice(i, i + 8).map((p) =>
+      `<div class="tag"><div class="event">${esc(event)}</div><div class="name">${esc(p.name)}</div>${p.role ? `<div class="role">${esc(p.role)}</div>` : ""}</div>`).join("") + "</section>";
+  }
+  document.getElementById("out").innerHTML = html;
+</script>
+</body>
+</html>

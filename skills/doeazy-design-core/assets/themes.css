@@ -1,0 +1,37 @@
+/* Doeazy themes: 8 presets as design tokens. Contrast is checked by scripts/check-design.mjs.
+   Use:  <html data-theme="playful-pastel">  and link or paste this file.
+   Every theme defines the same tokens, so a restyle is one attribute.
+   Fonts are system stacks (no download, no licence issue). For richer type see references/design-directions.md. */
+
+:root, [data-theme="modern-minimal"] {
+  --bg:#ffffff; --surface:#f1f5f9; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --on-accent:#ffffff;
+  --display: system-ui, "Segoe UI", Arial, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="playful-pastel"] {
+  --bg:#fff7ed; --surface:#ffedd5; --ink:#431407; --muted:#9a3412; --accent:#be185d; --on-accent:#ffffff;
+  --display: ui-rounded, "Nunito", "Segoe UI", Arial, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="dark-luxe"] {
+  --bg:#0c0a09; --surface:#1c1917; --ink:#fafaf9; --muted:#a8a29e; --accent:#d4af37; --on-accent:#0c0a09;
+  --display: Georgia, "Times New Roman", serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="floral-elegant"] {
+  --bg:#fff1f2; --surface:#ffe4e6; --ink:#4c0519; --muted:#9f1239; --accent:#be123c; --on-accent:#ffffff;
+  --display: Georgia, "Times New Roman", serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="tech-bold"] {
+  --bg:#0f172a; --surface:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --accent:#22d3ee; --on-accent:#0f172a;
+  --display: system-ui, "Segoe UI", Arial, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="festive-gold"] {
+  --bg:#451a03; --surface:#78350f; --ink:#fffbeb; --muted:#fcd34d; --accent:#fbbf24; --on-accent:#451a03;
+  --display: Georgia, "Times New Roman", serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="soft-calm"] {
+  --bg:#f5f5f4; --surface:#e7e5e4; --ink:#1c1917; --muted:#57534e; --accent:#4d7c0f; --on-accent:#ffffff;
+  --display: system-ui, "Segoe UI", Arial, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}
+[data-theme="retro-poster"] {
+  --bg:#fef3c7; --surface:#fde68a; --ink:#1c1917; --muted:#78350f; --accent:#b91c1c; --on-accent:#ffffff;
+  --display: "Arial Black", Impact, system-ui, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+}

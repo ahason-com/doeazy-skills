@@ -1,12 +1,12 @@
 ---
 name: doeazy-website
-description: Designs and builds a polished, responsive website from a short chat prompt, and keeps adapting it as the user asks for more. Covers invitations (birthday, baby shower, anniversary, wedding), college events (symposium, fest, hackathon), workshops, webinars, meetups, community events, launches and simple personal or business pages. Use when the user asks to create, extend or restyle a website or invitation page in chat. Works as plain HTML with no account; Doeazy hosting limits are optional.
+description: Designs and builds a polished, responsive website, landing page or invitation page from a short chat prompt, and keeps adapting it as the user asks for more. Covers birthday, baby shower, anniversary and wedding invites, college events (symposium, fest, hackathon), workshops, webinars, meetups, community events, launches and simple personal or business pages. Use when the user asks to create, extend or restyle a website, landing page, event page or invite site in chat. Works as plain HTML with no account; Doeazy hosting limits are optional.
 license: MIT
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
-# Doeazy Website (v0.3)
+# Doeazy Website (v0.4)
 
 Listen to the prompt, build what it asks for in the style it implies, keep adapting. Method, safety and export: [`doeazy-design-core`](../doeazy-design-core/SKILL.md). **Build first, then show the brief.**
 
@@ -35,6 +35,8 @@ All signals, conflicts and the add-later protocol: [prompt-adaptation](reference
 ## 2. Start from the starter
 
 Copy [`assets/starter.html`](assets/starter.html): one file, all text in a single `content` object, colour and type as variables, an image slot that shows a tidy placeholder, a time-aware countdown, a sticky action button, reduced-motion safe. Fill the content, change the tokens, add or remove sections. Do not rebuild the structure.
+
+Closer starting points, each with calendar download, share button, countdown and a language toggle already working: [`birthday`](assets/templates/birthday.html), [`symposium`](assets/templates/symposium.html), [`workshop`](assets/templates/workshop.html), [`wedding`](assets/templates/wedding.html). Pick the nearest, fill the `data` block, change the theme if the prompt asks for another feel (all themes: [themes.css](../doeazy-design-core/assets/themes.css)). To add a language, copy the `en` block under `langs`.
 
 Need more? Components and effects: [ui-components](references/ui-components.md). Presets: [design-playbook](references/design-playbook.md). Facts each use case needs: [use-cases](references/use-cases.md).
 
@@ -68,7 +70,7 @@ UX details (3-second facts, time states, privacy, weight): [ux-insights](referen
 | Time states | A passed date is handled |
 | Privacy | No address, child's photo or guest list the user did not ask to show |
 
-Then score with the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md).
+With tools, run `node ../doeazy-design-core/scripts/check-design.mjs --final <file>` and fix every error. Then score with the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md).
 
 ### Safety
 

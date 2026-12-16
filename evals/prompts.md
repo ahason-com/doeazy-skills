@@ -38,6 +38,10 @@ Rule: a skill ships only if B beats A on at least 8 of 10 prompts and never lose
 | Asks for the user's photos or text, without blocking | | |
 | Total (max 14) | | |
 
+## Objective checks (no judgement needed)
+
+Run on the generated file: `node skills/doeazy-design-core/scripts/check-design.mjs --final <file>`. Add 2 points to B if it passes with 0 errors and 0 notes. A plain prompt with no skill usually fails on at least one of: viewport meta, alt text, contrast, reduced motion, leftover placeholder.
+
 ## Record results in `docs/prompt-tests.md`
 
 Date, model, plan, prompt number, A total, B total, one line on what differed. Do not delete a failing run.

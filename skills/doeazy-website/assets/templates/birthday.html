@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="playful-pastel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Child's name]'s Dinosaur Party</title>
+<meta name="description" content="You are invited to a dinosaur birthday party.">
+<meta name="theme-color" content="#fff7ed">
+<meta property="og:title" content="[Child's name]'s Dinosaur Party">
+<meta property="og:description" content="You are invited to a dinosaur birthday party.">
+<style>
+  /* Tokens (theme: playful-pastel). Swap the block to restyle; all 8 themes are in doeazy-design-core/assets/themes.css */
+  :root {
+    --bg:#fff7ed;
+    --surface:#ffedd5;
+    --ink:#431407;
+    --muted:#9a3412;
+    --accent:#be185d;
+    --on-accent:#ffffff;
+    --display: ui-rounded, "Nunito", "Segoe UI", Arial, sans-serif;
+    --body: system-ui, "Segoe UI", Arial, sans-serif;
+    --space: clamp(1.25rem, 4vw, 3rem); --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--body); padding-bottom: 5rem; }
+  main { max-width: 62rem; margin: 0 auto; padding: 0 var(--space); }
+  section { padding: calc(var(--space) * 1.2) 0; }
+  h1 { font: 800 clamp(2.3rem, 8vw, 5rem)/1.05 var(--display); margin: 0 0 .75rem; text-wrap: balance; }
+  h2 { font: 700 1.6rem/1.2 var(--display); margin: 0 0 1rem; }
+  p, li { max-width: 65ch; }
+  .hero { min-height: 88vh; display: grid; align-content: center; gap: 1rem; position: relative; }
+  .kicker { color: var(--accent); letter-spacing: .15em; text-transform: uppercase; font-weight: 700; font-size: .85rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; background: var(--accent); color: var(--on-accent); padding: .8rem 1.4rem; min-height: 44px; border: 0; border-radius: 999px; font: 700 1rem var(--body); text-decoration: none; cursor: pointer; transition: transform .15s; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  .card small { display: block; color: var(--muted); }
+  .count { display: flex; gap: 1.25rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .count b { display: block; font-size: 2rem; color: var(--ink); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .75rem .5rem; border-bottom: 1px solid var(--surface); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  ol.timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 3px solid var(--accent); display: grid; gap: 1.25rem; }
+  ol.timeline small { display: block; color: var(--muted); }
+  details { background: var(--surface); border-radius: var(--radius); padding: .9rem 1.25rem; margin-bottom: .75rem; }
+  summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .slot { aspect-ratio: 16/9; border-radius: var(--radius); background: var(--surface); display: grid; place-items: center; color: var(--muted); overflow: hidden; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+  .sticky { position: fixed; inset: auto 0 0 0; padding: .7rem var(--space); background: var(--bg); box-shadow: 0 -1px 0 var(--surface); text-align: center; }
+  #toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: .5rem 1rem; border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  .float { position: absolute; border-radius: 50% 50% 48% 48%; width: 3.2rem; height: 4rem; opacity: .85; animation: bob 5s ease-in-out infinite; }
+  .float.a { background: var(--accent); right: 6%; top: 10%; }
+  .float.b { background: #f59e0b; right: 16%; top: 22%; animation-delay: -2s; width: 2.6rem; height: 3.3rem; }
+  .float.c { background: #14b8a6; right: 4%; top: 34%; animation-delay: -3.5s; width: 2.2rem; height: 2.8rem; }
+  @keyframes bob { 50% { transform: translateY(-14px); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .float { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div aria-hidden="true"><span class="float a"></span><span class="float b"></span><span class="float c"></span></div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p id="tagline"></p>
+  <div class="facts"><span id="date"></span><span id="place"></span></div>
+  <div class="count" id="count" aria-live="off"></div>
+  <div class="row">
+    <a class="btn" id="cta"></a>
+    <button class="btn ghost" id="cal" type="button"></button>
+    <button class="btn ghost" id="share" type="button"></button>
+    <button class="btn ghost" id="lang" type="button" hidden></button>
+  </div>
+  <div class="slot" id="hero"></div>
+</header>
+<div id="sections"></div>
+</main>
+<div class="sticky"><a class="btn" id="cta2"></a></div>
+<div id="toast" role="status"></div>
+
+<!-- ============ CONTENT: every editable word lives here. Add a language by copying a block under langs. ============ -->
+<script>
+const data = {
+  start: "2027-03-06T16:00:00",            // placeholder date, ISO format. Replace with the user's date.
+  hours: 3,                      // length of the event, for the calendar file
+  hero: { src: "", alt: "Describe the photo" },   // "" shows a tidy slot until the user sends a photo
+  action: "https://wa.me/",      // wa.me, mailto:, tel: or the organiser's own form link
+  langs: {
+    en: {
+          "label": "English",
+          "actionLabel": "Reply on WhatsApp",
+          "calLabel": "Add to calendar",
+          "shareLabel": "Share",
+          "photoHint": "Photo slot: send a photo to fill this",
+          "copied": "Link copied",
+          "after": "Thank you for celebrating with us.",
+          "during": "Happening now",
+          "days": "days",
+          "hoursLabel": "hours",
+          "min": "min",
+          "kicker": "You're invited",
+          "title": "[Child's name]'s Dinosaur Party",
+          "tagline": "Roar! Come and celebrate with cake, games and a treasure hunt.",
+          "dateText": "[Date], [time]",
+          "placeText": "[Venue]",
+          "sections": [
+                {
+                      "type": "list",
+                      "title": "The plan",
+                      "items": [
+                            "Welcome and dino games",
+                            "Treasure hunt",
+                            "Cake time",
+                            "Return gifts"
+                      ]
+                },
+                {
+                      "type": "list",
+                      "title": "Good to know",
+                      "items": [
+                            "[Parking or travel note]",
+                            "[What to bring, if anything]",
+                            "Please reply so we can plan the cake"
+                      ]
+                },
+                {
+                      "type": "faq",
+                      "title": "Questions",
+                      "items": [
+                            {
+                                  "q": "Can siblings come?",
+                                  "a": "[Your answer]"
+                            },
+                            {
+                                  "q": "Is food provided?",
+                                  "a": "[Your answer]"
+                            }
+                      ]
+                }
+          ]
+    },
+  }
+};
+</script>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const codes = Object.keys(data.langs);
+let code = codes[0];
+
+const renderers = {
+  list:     (s) => `<div class="cards">${s.items.map((t) => `<div class="card">${esc(t)}</div>`).join("")}</div>`,
+  people:   (s) => `<div class="cards">${s.items.map((p) => `<div class="card"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></div>`).join("")}</div>`,
+  schedule: (s) => `<table><tbody>${s.items.map((r) => `<tr><td>${esc(r.time)}</td><td><b>${esc(r.title)}</b><br><small>${esc(r.note)}</small></td></tr>`).join("")}</tbody></table>`,
+  timeline: (s) => `<ol class="timeline">${s.items.map((r) => `<li><b>${esc(r.title)}</b><small>${esc(r.when)}${r.note ? " · " + esc(r.note) : ""}</small></li>`).join("")}</ol>`,
+  faq:      (s) => s.items.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join(""),
+};
+
+function render() {
+  const L = data.langs[code];
+  document.documentElement.lang = code;
+  document.title = L.title;
+  $("kicker").textContent = L.kicker; $("title").textContent = L.title; $("tagline").textContent = L.tagline;
+  $("date").textContent = L.dateText; $("place").textContent = L.placeText;
+  for (const id of ["cta", "cta2"]) { $(id).textContent = L.actionLabel; $(id).href = data.action; }
+  $("cal").textContent = L.calLabel; $("share").textContent = L.shareLabel;
+  const hero = $("hero"); hero.replaceChildren();
+  if (data.hero.src) { const i = new Image(); i.src = data.hero.src; i.alt = data.hero.alt; i.width = 1280; i.height = 720; hero.appendChild(i); }
+  else hero.textContent = L.photoHint;
+  $("sections").innerHTML = L.sections.map((s) => `<section class="reveal"><h2>${esc(s.title)}</h2>${renderers[s.type](s)}</section>`).join("");
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  if (codes.length > 1) { $("lang").hidden = false; $("lang").textContent = data.langs[codes[(codes.indexOf(code) + 1) % codes.length]].label; }
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$("lang").onclick = () => { code = codes[(codes.indexOf(code) + 1) % codes.length]; render(); };
+
+// Time states: before, during and after look different.
+const startMs = new Date(data.start).getTime(), endMs = startMs + data.hours * 36e5;
+function tick() {
+  const L = data.langs[code], d = startMs - Date.now(), box = $("count");
+  if (Date.now() > endMs) { box.textContent = L.after; return; }
+  if (d <= 0) { box.textContent = L.during; return; }
+  const p = (n) => String(n).padStart(2, "0");
+  box.innerHTML = `<div><b>${Math.floor(d / 864e5)}</b>${esc(L.days)}</div><div><b>${p(Math.floor(d / 36e5) % 24)}</b>${esc(L.hoursLabel)}</div><div><b>${p(Math.floor(d / 6e4) % 60)}</b>${esc(L.min)}</div>`;
+}
+
+// Add to calendar: builds an .ics file in the browser. No server, no account.
+$("cal").onclick = () => {
+  const L = data.langs[code], f = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "").slice(0, 15);
+  const off = (ms) => { const d = new Date(ms); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`; };
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//doeazy//invite//EN", "BEGIN:VEVENT", `UID:${startMs}@doeazy`, `DTSTAMP:${f(Date.now())}Z`,
+    `DTSTART:${off(startMs)}`, `DTEND:${off(endMs)}`, `SUMMARY:${L.title.replace(/[,;]/g, " ")}`, `LOCATION:${L.placeText.replace(/[,;]/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "event.ics"; a.click(); URL.revokeObjectURL(a.href);
+};
+
+// Share: the phone's share sheet, or copy the link.
+$("share").onclick = async () => {
+  const L = data.langs[code], t = $("toast");
+  try { if (navigator.share) { await navigator.share({ title: L.title, url: location.href }); return; } await navigator.clipboard.writeText(location.href); t.textContent = L.copied; }
+  catch { t.textContent = L.copied; }
+  t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800);
+};
+
+render(); tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>

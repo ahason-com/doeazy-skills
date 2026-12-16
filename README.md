@@ -21,6 +21,8 @@ Your prompt ──► AI assistant + doeazy skill ──► Designed static webs
 
 Start with `doeazy-design-core`: it picks the right skill and applies the shared rules. Each skill ships a **starter file** in `assets/`, so output starts from working code. Resume, photo album and 3D gift skills are in [`archive/`](archive/README.md) until tested.
 
+**Tools inside the skills:** [`check-design`](skills/doeazy-design-core/scripts/check-design.mjs) finds contrast, alt-text, external-asset and placeholder problems; [`export`](skills/doeazy-design-core/scripts/export.mjs) makes PNG or PDF with the Chrome or Edge you already have. Eight contrast-checked [themes](skills/doeazy-design-core/assets/themes.css). Website templates (birthday, symposium, workshop, wedding) already include add-to-calendar, share, countdown and a language toggle. Run `node scripts/selftest.mjs` to check everything.
+
 **Proof:** [`evals/prompts.md`](evals/prompts.md) compares each skill against a plain prompt with no skill. Not yet run.
 
 ## Works without any upload

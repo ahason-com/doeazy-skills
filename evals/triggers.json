@@ -1,0 +1,20 @@
+[
+  { "q": "make a birthday invitation website for my son, dinosaur theme", "expect": "doeazy-website" },
+  { "q": "build an event page for our college symposium with a schedule", "expect": "doeazy-website" },
+  { "q": "I need a landing page for a one day workshop", "expect": "doeazy-website" },
+  { "q": "wedding invitation page for two families, simple and elegant", "expect": "doeazy-website" },
+  { "q": "restyle my invite site to look more playful", "expect": "doeazy-website" },
+  { "q": "design an A4 poster for our fest to print and share on WhatsApp", "expect": "doeazy-poster-card" },
+  { "q": "make an instagram story for my shop offer", "expect": "doeazy-poster-card" },
+  { "q": "create a business card for a freelance photographer", "expect": "doeazy-poster-card" },
+  { "q": "thank you card with a short note", "expect": "doeazy-poster-card" },
+  { "q": "print 20 name tags for the guests at my workshop", "expect": "doeazy-poster-card" },
+  { "q": "draw a flow diagram of the login with OTP", "expect": "doeazy-diagram" },
+  { "q": "component diagram of our web app, api, database and queue", "expect": "doeazy-diagram" },
+  { "q": "sequence diagram for the checkout call between app and server", "expect": "doeazy-diagram" },
+  { "q": "ER diagram for users, sites and pages", "expect": "doeazy-diagram" },
+  { "q": "write a python function to reverse a linked list", "expect": null },
+  { "q": "summarise this PDF for me", "expect": null },
+  { "q": "fix the failing unit test in my java project", "expect": null },
+  { "q": "what is the difference between a connector and a plugin", "expect": null }
+]

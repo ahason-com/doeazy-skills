@@ -1,12 +1,12 @@
 ---
 name: doeazy-poster-card
-description: Designs posters, flyers, banners, social posts and stories, and cards (greeting, invitation, thank-you, business card, name tag, ticket) from a short chat prompt, as editable SVG or HTML plus PNG or PDF. Use for event and fest posters, workshop flyers, birthday and festival creatives, digital invitations for WhatsApp, and business cards. Works with no upload to any service. Follow doeazy-design-core first.
+description: Designs posters, flyers, banners, offer or sale adverts, Instagram and WhatsApp posts and stories, and cards (greeting, invitation, thank-you, business card, name tags, ticket) from a short chat prompt, as editable SVG or HTML plus PNG or PDF. Use for event and fest posters, workshop flyers, shop offers, birthday and festival creatives, digital invitations, business cards and printable name tags. Works with no upload to any service. Follow doeazy-design-core first.
 license: MIT
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
-# Doeazy Poster and Card (v0.3)
+# Doeazy Poster and Card (v0.4)
 
 One idea, readable in three seconds. Method, safety and export: [`doeazy-design-core`](../doeazy-design-core/SKILL.md). **Build first, then show the brief.**
 
@@ -35,7 +35,9 @@ Copy a starter from [`assets/`](assets/) and change the content block and tokens
 | Starter | For |
 | :--- | :--- |
 | [`assets/poster.svg`](assets/poster.svg) | Poster, post or story (change `viewBox` for the size) |
-| [`assets/card.html`](assets/card.html) | Card, invitation, business card, name tag (print CSS, one `.page` per side) |
+| [`assets/card.html`](assets/card.html) | Greeting or invitation card (print CSS, one `.page` per side) |
+| [`assets/business-card.html`](assets/business-card.html) | Business card, 90 × 50 mm, front and back |
+| [`assets/name-tags.html`](assets/name-tags.html) | Name tags from a pasted list, 8 per A4 sheet |
 
 Both keep **all content in one block at the top**, colours and fonts as variables, and named image slots that show a tidy placeholder when a photo is missing.
 
@@ -79,7 +81,7 @@ Match tone to the moment: sensitive occasions (memorial, condolence) are calm, w
 | Contrast, safe area | Readable over the whole background, nothing near the trim |
 | Images, QR, fonts | Sharp at final size, QR scans, fonts embedded or outlined |
 
-Score against the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md) and fix the two weakest points.
+With tools: `node ../doeazy-design-core/scripts/check-design.mjs --final <file>`, then export with `node ../doeazy-design-core/scripts/export.mjs <file> <out.png|pdf> --size 1080x1350` and look at the result. Score against the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md) and fix the two weakest points.
 
 ## 6. Reply, extras, follow-ups
 

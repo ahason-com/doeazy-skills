@@ -1,12 +1,12 @@
 ---
 name: doeazy-diagram
-description: Designs clear diagrams from a short chat prompt or from the user's notes and code - flow charts, component and architecture diagrams, sequence diagrams, state machines, entity-relationship diagrams, timelines, org charts, mind maps and network or deployment views - as Mermaid text, SVG or PNG. Use when the user asks to draw, explain or document a process or system. Works with no upload to any service. Follow doeazy-design-core first.
+description: Designs clear diagrams from a short chat prompt or from the user's notes and code - flow charts, component and architecture diagrams, sequence diagrams, state machines, entity-relationship (ER) diagrams and database schemas, timelines, org charts, mind maps and network or deployment views - as Mermaid text, SVG or PNG. Use when the user asks to draw, explain or document a process or system. Works with no upload to any service. Follow doeazy-design-core first.
 license: MIT
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
-# Doeazy Diagram (v0.3)
+# Doeazy Diagram (v0.4)
 
 A diagram is for one reader and one question. Draw the smallest picture that answers it. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -101,7 +101,7 @@ Default: give Mermaid (so the user can edit) and, when tools are available, also
 
 ## 6. Mermaid starters
 
-Flowchart, sequence, component, state and ER starters: [assets/mermaid-starters.md](assets/mermaid-starters.md). Check syntax before delivering and render when tools are available. In chat only, keep it simple: one small syntax error breaks the whole diagram.
+A hand-built, render-checked component diagram (zones, async arrows, legend): [assets/component-diagram.svg](assets/component-diagram.svg). Export it with the core `export.mjs`. Flowchart, sequence, component, state and ER starters: [assets/mermaid-starters.md](assets/mermaid-starters.md). Check syntax before delivering and render when tools are available. In chat only, keep it simple: one small syntax error breaks the whole diagram.
 
 ## 7. Turning input into a diagram
 

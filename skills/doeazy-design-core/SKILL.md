@@ -3,10 +3,10 @@ name: doeazy-design-core
 description: Shared method for all Doeazy design skills. Use first whenever the user asks for any visual design from a chat prompt (website or invitation page, poster, card, flyer, social post, flow or component diagram, or similar). It routes to the right Doeazy skill, builds a first version at once, applies quality and safety rules, exports editable source plus PNG or PDF, and handles follow-up changes. Works with no upload to any service.
 license: MIT
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
-# Doeazy Design Core (v0.3)
+# Doeazy Design Core (v0.4)
 
 The common method behind every Doeazy skill.
 
@@ -54,6 +54,16 @@ A request can mix them (poster plus card plus website). Share one brief and one 
 | Real content and assets | No lorem ipsum, no invented facts, images sharp at final size |
 
 Visual rules: [visual-language](references/visual-language.md).
+
+### Tools (when the assistant can run commands)
+
+| Need | Run |
+| :--- | :--- |
+| Check a finished file: contrast, missing alt text, external assets, leftover placeholders, motion without reduced-motion | `node scripts/check-design.mjs --final <file>` ([script](scripts/check-design.mjs)) |
+| PNG or PDF from HTML or SVG, using the Chrome or Edge on the machine, no upload | `node scripts/export.mjs <in> <out.png\|pdf> [--size 1080x1350]` ([script](scripts/export.mjs)) |
+| A restyle in one attribute | `data-theme="..."` with [themes.css](assets/themes.css): modern-minimal, playful-pastel, dark-luxe, floral-elegant, tech-bold, festive-gold, soft-calm, retro-poster (contrast checked) |
+
+Fix every error the checker prints before handing over. Chat only, no tools? Skip these and apply the quality table by eye.
 
 ## 4. Safety
 
