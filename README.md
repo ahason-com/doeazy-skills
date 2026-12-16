@@ -103,4 +103,4 @@ New style presets, site blueprints and fixes are welcome. See [CONTRIBUTING.md](
 
 ## License
 
-[MIT](LICENSE). Use it, change it, share it.
+[MIT](LICENSE). Use it, change it, share it. The names Doeazy and Ahason are covered separately, see [TRADEMARKS.md](TRADEMARKS.md).
