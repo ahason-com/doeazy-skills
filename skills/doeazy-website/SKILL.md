@@ -7,6 +7,8 @@ description: Designs and builds a polished, responsive static website (1 to 5 pa
 
 Listen to the prompt. Build what it asks for, in the style it implies. Keep adapting as the user adds more.
 
+Shared method, safety and export rules live in [`doeazy-design-core`](../doeazy-design-core/SKILL.md). For a matching poster, card, album or diagram, use `doeazy-poster`, `doeazy-card`, `doeazy-photo-album` or `doeazy-diagram`, with the same brief and palette.
+
 ```
 Listen ─► Read signals ─► Brief ─► Compose modules ─► Build ─► Self-check ─► Reply + smart add-ons
    ▲                                                                              │

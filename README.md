@@ -1,20 +1,39 @@
 # doeazy-skills
 
-Open-source AI skills that turn a chat prompt into a polished, responsive website.
+Open-source AI skills that turn a chat prompt into finished designs: websites, posters, cards, resumes, photo albums, 3D gifts and diagrams.
 
-> Describe it in chat. Get a designed site.
+> Describe it in chat. Get a finished design. No upload needed.
 
 ```
 Your prompt ──► AI assistant + doeazy skill ──► Designed static website
-"Elegant wedding site        (brief, style, build,        (1–5 pages, mobile first,
- for Alex and Emma"          self-check)                   ready to host anywhere)
+"Elegant wedding site        (brief, style, build,        (files you keep: site, PDF,
+ for Alex and Emma"          self-check)                   SVG, PNG, 3D, Mermaid)
 ```
 
 ## Skills
 
-| Skill | Does | Folder |
-| :--- | :--- | :--- |
-| `doeazy-website` | Designs and builds a static website (invitations, event pages, simple personal sites) from a short prompt. Focus: birthday invites, college symposiums, workshops and events, then wedding invites | [`skills/doeazy-website`](skills/doeazy-website/SKILL.md) |
+| Skill | Makes | Output | Folder |
+| :--- | :--- | :--- | :--- |
+| `doeazy-design-core` | The shared method: routing, brief, assets, quality, safety, export | Used by all skills | [`skills/doeazy-design-core`](skills/doeazy-design-core/SKILL.md) |
+| `doeazy-website` | Static websites: birthday and event invites, symposiums, workshops, weddings, simple personal and business pages | HTML, CSS, JS site | [`skills/doeazy-website`](skills/doeazy-website/SKILL.md) |
+| `doeazy-poster` | Posters, flyers, banners, notices, social posts and stories | SVG, PDF, PNG | [`skills/doeazy-poster`](skills/doeazy-poster/SKILL.md) |
+| `doeazy-card` | Greeting, invitation, thank-you and business cards, name tags, tickets | SVG, PDF, PNG | [`skills/doeazy-card`](skills/doeazy-card/SKILL.md) |
+| `doeazy-resume` | Resumes and CVs from the user's own facts, tailored on request | HTML to PDF, text | [`skills/doeazy-resume`](skills/doeazy-resume/SKILL.md) |
+| `doeazy-photo-album` | Photo books, collages, memory pages, web galleries | PDF pages, PNG, HTML | [`skills/doeazy-photo-album`](skills/doeazy-photo-album/SKILL.md) |
+| `doeazy-3d-gift` | Personalised gifts with a 3D preview, print templates, printable models | HTML 3D, dieline, STL or 3MF | [`skills/doeazy-3d-gift`](skills/doeazy-3d-gift/SKILL.md) |
+| `doeazy-diagram` | Flow, component, sequence, state, ER diagrams, timelines | Mermaid, SVG, PNG | [`skills/doeazy-diagram`](skills/doeazy-diagram/SKILL.md) |
+
+Start with `doeazy-design-core`: it picks the right skill and applies the shared rules.
+
+## Works without any upload
+
+Every skill produces **local files** you keep. Uploading to Doeazy is optional.
+
+| Situation | Result |
+| :--- | :--- |
+| Assistant can run tools | Builds, renders, checks and hands you the files |
+| Chat only | One self-contained file (SVG, HTML with print CSS, or Mermaid text) plus save and print steps |
+| You want a live link | Hand the same source to the Doeazy connector (website) |
 
 ## Use a skill
 
@@ -26,7 +45,12 @@ Each skill is a folder with a `SKILL.md` and optional `references/`. Pick the ro
 | Claude (app) | Zip the skill folder and add it under Skills in settings |
 | ChatGPT or any other assistant | Paste `SKILL.md` into the instructions, and attach `references/` files if the tool allows |
 
-Then ask: *"Create a birthday website for Sam, playful, with a countdown."*
+Then ask, for example:
+
+- *"Create a birthday website for Sam, playful, with a countdown."*
+- *"A4 poster for our college tech fest, bold."*
+- *"Redesign my resume for a backend role."*
+- *"Sequence diagram of our login flow."*
 
 ## What a skill gives the AI
 
@@ -42,21 +66,26 @@ Then ask: *"Create a birthday website for Sam, playful, with a countdown."*
 | UX insight | Phone-first context, time-aware states, privacy on public links, share previews |
 | Limits | Static only, 1–5 pages, local assets, no backend |
 | Self-check | Pass/fail list run before the result is shown |
+| Safety | No fake official documents, no invented facts, privacy first, no login look-alikes |
 
 ## Repo layout
 
 ```
 doeazy-skills/
 ├── skills/
-│   └── doeazy-website/
-│       ├── SKILL.md
-│       └── references/
-│           ├── design-playbook.md
-│           ├── ui-components.md
-│           ├── images-and-motion.md
-│           ├── use-cases.md
-│           ├── prompt-adaptation.md
-│           └── ux-insights.md
+│   ├── doeazy-design-core/
+│   │   ├── SKILL.md
+│   │   └── references/ (visual-language.md, print-and-export.md)
+│   ├── doeazy-website/
+│   │   ├── SKILL.md
+│   │   └── references/ (design-playbook, ui-components, images-and-motion,
+│   │                    use-cases, prompt-adaptation, ux-insights)
+│   ├── doeazy-poster/SKILL.md
+│   ├── doeazy-card/SKILL.md
+│   ├── doeazy-resume/SKILL.md
+│   ├── doeazy-photo-album/SKILL.md
+│   ├── doeazy-3d-gift/SKILL.md
+│   └── doeazy-diagram/SKILL.md
 ├── examples/
 │   ├── birthday-playful/    (Vite + React sample)
 │   └── symposium-tech/      (Vite + React sample)
