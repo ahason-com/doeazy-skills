@@ -25,6 +25,9 @@ Thanks for helping. Small, focused pull requests are easiest to review.
 
 ## Before you open a PR
 
+- Run `node scripts/validate-skills.mjs`. Fix errors, read warnings.
+- Follow [docs/standards.md](docs/standards.md) and add a CHANGELOG line.
+- Cite a source and a confidence level for any competitor or market claim.
 - Try the change with a real prompt in an AI assistant and note the result.
 - Check links and file paths.
 - Describe what changed and why in the PR.

@@ -1,9 +1,12 @@
 ---
 name: doeazy-design-core
 description: Shared method for all Doeazy design skills. Use first whenever the user asks for any visual design from a chat prompt (website, poster, card, resume, photo album, 3D gift, flow or component diagram, or anything similar). It routes to the right Doeazy skill, reads the prompt, writes a brief, asks for the user's own images and text, applies quality and safety rules, exports to web, print or image files, and handles follow-up changes. Works with no upload to any service.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Design Core (v0.1)
+# Doeazy Design Core (v0.2)
 
 The common method behind every Doeazy skill. Pick the specific skill below, then follow this method.
 
@@ -25,7 +28,7 @@ Listen ─► Route ─► Brief ─► Ask for assets ─► Design ─► Chec
 | A personalised gift with a 3D preview, box, mockup or printable model | `doeazy-3d-gift` |
 | A flow diagram, component or architecture diagram, sequence, state, ER, timeline | `doeazy-diagram` |
 
-A request can mix them (a poster plus a matching card plus a website). Share one brief and one visual language across all outputs.
+A request can mix them (a poster plus a matching card plus a website). Share one brief and one visual language across all outputs, and build it as a **kit**: [references/design-kit.md](references/design-kit.md).
 
 ## 2. Works with no upload
 
@@ -36,6 +39,8 @@ Every skill produces **local files** the user keeps. Uploading to Doeazy is opti
 | Assistant can run tools and write files | Build the files, render them, look at the result, fix, then hand over |
 | Chat only, no tools | Give one self-contained file (SVG, HTML with print CSS, or Mermaid text) the user can save and open, plus short steps to print or export |
 | User wants to publish on Doeazy | Hand the same source to the Doeazy connector |
+
+**Editable source first.** Always give the source file (HTML, SVG, Mermaid or data block) next to any PNG or PDF, so the user can change it. If a step needs an account, a paid plan or an external service, say so up front and give a free path. If there is no connector, say plainly what the user must do to publish.
 
 Details for sizes, bleed, formats and export: [references/print-and-export.md](references/print-and-export.md).
 
@@ -57,7 +62,7 @@ Vague prompt: make a good first version, state an **Assumed** line, ask at most 
 
 ## 4. Brief
 
-Show a short block first and keep it as the running record.
+Show a short block first and keep it as the running record. Use the portable format in [references/brief-schema.md](references/brief-schema.md). If the user pastes a brief, or says "continue" or "matching", resume from it without re-asking.
 
 | Field | Example |
 | :--- | :--- |
@@ -83,7 +88,13 @@ Real photos, logos and text make designs personal. Ask once, specifically, and n
 
 Check each image against the size it will be used at (table in print-and-export). Warn if it is too small or soft, and say what to do.
 
+## 5a. Directions and critique
+
+For an open request, offer three short directions (Safe, Distinct, Bold) in the brief and build the middle one unless the user picks. Before delivery, score the result with the critique rubric and fix the two weakest points. Details: [references/design-directions.md](references/design-directions.md).
+
 ## 6. Quality bar
+
+Also apply [references/accessibility.md](references/accessibility.md): contrast, text alternatives, and a large-print or low-data variant where it helps.
 
 | Check | Pass when |
 | :--- | :--- |
@@ -134,4 +145,10 @@ After each change, update the brief with a short change log and re-run the check
 
 - [references/visual-language.md](references/visual-language.md): type, colour, grids, hierarchy, imagery
 - [references/print-and-export.md](references/print-and-export.md): sizes, bleed, resolution, colour, export steps
+- [references/design-directions.md](references/design-directions.md): three directions, signature moves, type pairings, critique loop
+- [references/brief-schema.md](references/brief-schema.md): the portable brief, and how to resume from one
+- [references/design-kit.md](references/design-kit.md): matching multi-piece sets
+- [references/accessibility.md](references/accessibility.md): contrast, text alternatives, large-print and low-data variants, print preflight
+- [references/share-channels.md](references/share-channels.md): channel sizes, preview cards, reply links, caption text
+- [references/use-case-catalogue.md](references/use-case-catalogue.md): starting points for poster, card, resume, album, gift and diagram requests
 - Website images and motion: [../doeazy-website/references/images-and-motion.md](../doeazy-website/references/images-and-motion.md)

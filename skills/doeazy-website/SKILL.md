@@ -1,9 +1,12 @@
 ---
 name: doeazy-website
 description: Designs and builds a polished, responsive static website (1 to 5 pages) from a short chat prompt, and keeps adapting it as the user asks for more. Covers invitations (birthday, baby shower, anniversary, wedding, housewarming), college and campus events (symposium, fest, hackathon, club recruitment, farewell), workshops, webinars, meetups, community and school events, product launches and simple personal or business pages. Use when the user asks to create, design, extend or restyle a website in chat, especially for Doeazy.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Website Design Skill (v0.3)
+# Doeazy Website Design Skill (v0.2)
 
 Listen to the prompt. Build what it asks for, in the style it implies. Keep adapting as the user adds more.
 
@@ -69,7 +72,9 @@ User named a style or colours? Use theirs.
 
 Request outside limits: say so in one line, give the closest in-scope option (table in prompt-adaptation).
 
-**Safety.** Do not build pages that imitate a bank, company, government body or real person, ask for passwords, payment details or any sign-in fields (even as a "demo"), or deceive, harass or promote anything illegal. Decline in one line and offer a legitimate alternative.
+### Safety
+
+Do not build pages that imitate a bank, company, government body or real person, ask for passwords, payment details or any sign-in fields (even as a "demo"), or deceive, harass or promote anything illegal. Decline in one line and offer a legitimate alternative.
 
 **Never assume the user's region, religion or customs.** Time zone, currency, phone format, language, rituals and traditions come from their words, not from a default. If the prompt says "Tamil wedding" and nothing else, do not add named ceremonies or a "traditional" look the user did not ask for. Use neutral labels and let them name their events.
 
@@ -130,6 +135,10 @@ More: [references/ux-insights.md](references/ux-insights.md).
 | Time states | Passed-date behaviour handled |
 | Privacy | No sensitive detail added that the user did not ask to show |
 
+## 9a. Publishing
+
+With the Doeazy connector, hand the built site over for preview and a live link. Without it, say plainly: the user gets a folder of static files to host anywhere, and the page works offline.
+
 ## 10. Reply format
 
 1. The brief (short block), with an "Assumed" line.
@@ -158,3 +167,10 @@ After each change: update the brief, re-run the affected self-checks, stay withi
 | 1 | Stack and allowlist locked | Section 8 |
 | 2 | Test with real prompts on ChatGPT and Claude | Quality of presets |
 | 3 | Handoff to connector (upload, preview, publish) | A later skill section |
+
+## Shared with the other Doeazy skills
+
+- Kits (matching card, poster, story): [design-kit](../doeazy-design-core/references/design-kit.md)
+- Share previews, chat sizes, reply links: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Contrast, alt text, large-print and low-data variants: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)

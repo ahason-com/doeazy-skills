@@ -1,9 +1,12 @@
 ---
 name: doeazy-diagram
 description: Designs clear diagrams from a short chat prompt or from the user's notes and code - flow charts, component and architecture diagrams, sequence diagrams, state machines, entity-relationship diagrams, timelines, org charts, mind maps and network or deployment views - as Mermaid text, SVG or PNG. Use when the user asks to draw, explain or document a process or system. Works with no upload to any service. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Diagram (v0.1)
+# Doeazy Diagram (v0.2)
 
 A diagram is for one reader and one question. Draw the smallest picture that answers it. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -94,7 +97,7 @@ Visual rules: [visual-language](../doeazy-design-core/references/visual-language
 | **ASCII or text tree** | Folder structures, quick notes | For plain text only |
 | **HTML with inline SVG** | Interactive or styled single page | Optional hover and zoom |
 
-Default: give Mermaid (so the user can edit) and, when tools are available, also render a PNG or SVG and check it by looking at it. If Mermaid is not supported where the diagram will be used, use SVG or PNG.
+Default: give Mermaid (so the user can edit) and, when tools are available, also render a PNG or SVG and check it by looking at it. Automatic layout can be unpredictable on larger diagrams: if boxes overlap or lines tangle, simplify, split, or hand-build the SVG. If Mermaid is not supported where the diagram will be used, use SVG or PNG.
 
 ## 6. Mermaid starters
 
@@ -180,6 +183,10 @@ Always list assumptions under the diagram in 1 to 3 lines.
 | Render | Opened and looked at when tools are available |
 | Contrast | Passes, and not colour-only |
 
+## 8a. Text alternative
+
+Add a one to three line description under every diagram (what it shows, the main path). It doubles as alt text and as a fallback where Mermaid does not render.
+
 ## 9. Smart extras to offer
 
 - A **zoomed diagram** for the most complex box.
@@ -204,3 +211,11 @@ Always list assumptions under the diagram in 1 to 3 lines.
 - Do not publish diagrams that reveal secrets: keys, passwords, internal hostnames, private IP ranges or customer data.
 - Mark security-sensitive architecture as "internal" and ask before putting it in a public place.
 - Do not draw systems or relationships the user did not describe and present them as fact.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

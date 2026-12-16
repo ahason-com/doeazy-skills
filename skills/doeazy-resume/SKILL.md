@@ -1,9 +1,12 @@
 ---
 name: doeazy-resume
 description: Designs resumes and CVs from the user's own details, as a clean one or two page A4 or US Letter layout (HTML to PDF, or text-based PDF). Use when the user wants a new resume, a restyle of their resume, a tailored version for a job, a portfolio one-pager, or a matching cover letter header. Works with no upload to any service. Never invents experience. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Resume (v0.1)
+# Doeazy Resume (v0.2)
 
 A resume is read in seconds, often by software first. Make it clear, honest and easy to scan. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -24,6 +27,8 @@ User's facts ─► Goal (role, level) ─► Brief ─► Structure ─► Buil
 | Photos and personal data | Omit by default. Add only if the user's region or employer expects it |
 
 If the user supplies an existing resume, treat it as theirs: restyle freely, but propose each wording change separately instead of silently rewriting.
+
+AI drafts, the user decides. Show every wording change before applying it, and never ship a bullet the user has not seen.
 
 ## 2. Collect
 
@@ -87,6 +92,7 @@ Visual rules: [visual-language](../doeazy-design-core/references/visual-language
 | Do | Avoid |
 | :--- | :--- |
 | Real text in the PDF, so it can be selected and searched | Text inside images |
+| **Copy test:** select all, paste into a plain text editor, and check the order and spelling survive | Columns that scramble when pasted |
 | Standard section names (Experience, Education, Skills) | Cute section names |
 | Simple bullets and plain dates | Tables for core content, text boxes, headers and footers that hold key facts |
 | Name the file `Firstname-Lastname-Role.pdf` | Generic names like `resume1.pdf` |
@@ -139,3 +145,11 @@ Put all content in one block (a data object or clearly marked sections) so tailo
 - No copying another person's resume wording or layout as if it were the user's.
 - Do not collect sensitive personal data (government IDs, bank details, date of birth, marital status) unless the user's region and the employer explicitly require it, and then only as the user provides.
 - Ask before putting a home address, a personal phone or a photo on a document that will be shared widely.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

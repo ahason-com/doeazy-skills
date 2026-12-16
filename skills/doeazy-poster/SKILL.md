@@ -1,9 +1,12 @@
 ---
 name: doeazy-poster
 description: Designs posters, flyers, banners, notices and social media posts or stories from a short chat prompt, as print-ready or screen-ready files (SVG, HTML to PDF, PNG). Use for event posters, college fest posters, workshop flyers, birthday or festival banners, sale offers, notices, and Instagram or WhatsApp creatives. Works with no upload to any service. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Poster (v0.1)
+# Doeazy Poster (v0.2)
 
 Turn a short prompt into a poster that reads in three seconds. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps. This file adds what is specific to posters.
 
@@ -122,3 +125,11 @@ Use the table in the core skill. Poster-specific:
 - Do not show a private person's phone or home address without their say.
 - Use only images and fonts the user has rights to.
 - Health, legal and financial claims need the user's own wording. Do not invent them.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

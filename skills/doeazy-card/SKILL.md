@@ -1,9 +1,12 @@
 ---
 name: doeazy-card
 description: Designs greeting cards, invitation cards, thank-you cards, business and visiting cards, name tags, gift tags, event tickets and passes from a short chat prompt, as print-ready or screen-ready files (SVG, HTML to PDF, PNG). Use for birthday, wedding, festival and thank-you cards, digital invitations for WhatsApp, and business cards. Works with no upload to any service. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Card (v0.1)
+# Doeazy Card (v0.2)
 
 Small format, big feeling. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps. This file adds what is specific to cards.
 
@@ -130,3 +133,11 @@ Preferred output, in order: one SVG per side, or one HTML file with `@page` size
 - A sample certificate or pass must say "Sample" or be clearly fictional.
 - Contact details only as the user supplies them. No invented phone numbers, emails or addresses.
 - Wedding and family wording is the user's. Do not add religious or customary text they did not ask for.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

@@ -1,9 +1,12 @@
 ---
 name: doeazy-3d-gift
 description: Designs personalised gift items with a 3D look from a short chat prompt - gift boxes, mugs, photo cubes, keychains, name plates, cake toppers, greeting pop-ups, phone cases and similar - as an interactive 3D preview page, a flat print template (dieline), or a printable 3D model file. Use when the user wants a custom gift, a product mockup, or a rotating 3D card. Works with no upload to any service. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy 3D Gift (v0.1)
+# Doeazy 3D Gift (v0.2)
 
 Design a personal gift, show it in 3D, and give the user files they can use. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -169,3 +172,11 @@ If the assistant cannot generate a mesh reliably, provide a parametric descripti
 - Food-contact items (mugs, toppers, cutters) need food-safe materials. Say so and do not claim safety.
 - Small parts are a choking hazard for young children. Warn when the gift is for a child.
 - Do not claim a model prints correctly until it has been checked.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

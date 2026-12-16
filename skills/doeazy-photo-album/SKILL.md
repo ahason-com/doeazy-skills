@@ -1,9 +1,12 @@
 ---
 name: doeazy-photo-album
 description: Designs photo albums, photo books, memory pages, collages, contact sheets and shareable photo galleries from the user's own photos, as print-ready PDF pages, an HTML gallery, or social collage images. Use for wedding, birthday, trip, baby, anniversary and school albums, year-in-review collages and slideshow pages. Works with no upload to any service. Follow doeazy-design-core first.
+license: MIT
+metadata:
+  version: "0.2"
 ---
 
-# Doeazy Photo Album (v0.1)
+# Doeazy Photo Album (v0.2)
 
 The photos are the design. Choose, order and frame them well, and keep the rest quiet. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -159,3 +162,11 @@ Rules:
 - Do not guess names, relationships or places from faces. Ask the user.
 - Do not alter photos in a deceptive way (changing what happened, faking people).
 - Remove location data from any file that will be shared publicly.
+
+## Shared references
+
+- Three directions and critique: [design-directions](../doeazy-design-core/references/design-directions.md)
+- Kits and matching pieces: [design-kit](../doeazy-design-core/references/design-kit.md)
+- Channel sizes and share previews: [share-channels](../doeazy-design-core/references/share-channels.md)
+- Accessibility, variants, print preflight: [accessibility](../doeazy-design-core/references/accessibility.md)
+- Starting points: [use-case-catalogue](../doeazy-design-core/references/use-case-catalogue.md)

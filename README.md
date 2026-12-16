@@ -66,6 +66,11 @@ Then ask, for example:
 | UX insight | Phone-first context, time-aware states, privacy on public links, share previews |
 | Limits | Static only, 1–5 pages, local assets, no backend |
 | Self-check | Pass/fail list run before the result is shown |
+| Standards | One skill shape, checked by `node scripts/validate-skills.mjs`, see [docs/standards.md](docs/standards.md) |
+| Directions | Three design directions and a self-critique before delivery |
+| Kits | One brief, matching set: site, card, poster, story |
+| Portable brief | A plain-text brief to resume or restyle in any assistant |
+| Accessibility | Contrast, text alternatives, large-print and low-data variants, print preflight |
 | Safety | No fake official documents, no invented facts, privacy first, no login look-alikes |
 
 ## Repo layout
@@ -75,7 +80,9 @@ doeazy-skills/
 ├── skills/
 │   ├── doeazy-design-core/
 │   │   ├── SKILL.md
-│   │   └── references/ (visual-language.md, print-and-export.md)
+│   │   └── references/ (brief-schema, visual-language, design-directions,
+│   │                    design-kit, print-and-export, share-channels,
+│   │                    accessibility, use-case-catalogue)
 │   ├── doeazy-website/
 │   │   ├── SKILL.md
 │   │   └── references/ (design-playbook, ui-components, images-and-motion,
@@ -90,12 +97,29 @@ doeazy-skills/
 │   ├── birthday-playful/    (Vite + React sample)
 │   └── symposium-tech/      (Vite + React sample)
 ├── docs/
+│   ├── standards.md
+│   ├── competitor-analysis.md
+│   ├── market-research.md
+│   ├── innovation-analysis.md
 │   ├── similar-skills-analysis.md
 │   └── prompt-tests.md
+├── scripts/
+│   └── validate-skills.mjs
+├── CHANGELOG.md
+├── TRADEMARKS.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
+
+## Research behind the skills
+
+| Doc | What it holds |
+| :--- | :--- |
+| [competitor-analysis](docs/competitor-analysis.md) | Design editors, site builders, diagram and resume tools, and what we adopted |
+| [market-research](docs/market-research.md) | Segments, evidence and its limits, assumptions to test |
+| [innovation-analysis](docs/innovation-analysis.md) | Scored ideas, what was built, what waits |
+| [similar-skills-analysis](docs/similar-skills-analysis.md) | Other open skills |
 
 ## Contribute
 
