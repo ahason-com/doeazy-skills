@@ -33,8 +33,11 @@ Then ask: *"Create a birthday website for Sam, playful, with a countdown."*
 | Part | Purpose |
 | :--- | :--- |
 | Brief | Type, tone, palette, fonts and sections decided before any code |
-| Style presets | Playful Pastel, Party Neon, Tech Bold, Clean Academic, Campus Fest, Modern Minimal, Floral Elegant, Dark Luxe, Rustic Natural |
-| Blueprints | Birthday, college symposium, workshop, wedding, personal |
+| Style presets | Playful Pastel, Party Neon, Tech Bold, Clean Academic, Campus Fest, Modern Minimal, Floral Elegant, Dark Luxe, Rustic Natural, Soft Calm, Festive Gold, Retro Poster, Bold Sport |
+| Blueprints | 29 use cases: celebrations, campus events, learning and community events, personal and business pages |
+| Listening | Reads signals in the prompt (tone, audience, culture, deadline) and adapts the style and modules |
+| Adding later | A protocol for follow-ups such as "add a schedule", "make it Tamil", "more elegant" |
+| UX insight | Phone-first context, time-aware states, privacy on public links, share previews |
 | Limits | Static only, 1–5 pages, local assets, no backend |
 | Self-check | Pass/fail list run before the result is shown |
 
@@ -47,8 +50,16 @@ doeazy-skills/
 │       ├── SKILL.md
 │       └── references/
 │           ├── design-playbook.md
-│           └── ui-components.md
-├── docs/similar-skills-analysis.md
+│           ├── ui-components.md
+│           ├── use-cases.md
+│           ├── prompt-adaptation.md
+│           └── ux-insights.md
+├── examples/
+│   ├── birthday-playful/    (Vite + React sample)
+│   └── symposium-tech/      (Vite + React sample)
+├── docs/
+│   ├── similar-skills-analysis.md
+│   └── prompt-tests.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md

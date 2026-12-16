@@ -4,6 +4,8 @@ Load this when writing the design brief and the code.
 
 Priority order: **1 Birthday invite, 2 College symposium, 3 Workshop or similar event, 4 Wedding invite**, then other pages.
 
+More use cases, extra presets (Soft Calm, Festive Gold, Retro Poster, Bold Sport) and smart extras: [use-cases.md](use-cases.md). How to adapt to each prompt: [prompt-adaptation.md](prompt-adaptation.md). Audience and UX insight: [ux-insights.md](ux-insights.md).
+
 ## 1. Page blueprints
 
 | Type | Sections, in order |
