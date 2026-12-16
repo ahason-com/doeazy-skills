@@ -99,5 +99,6 @@ Every skill states what it never does (fake official documents, invented facts, 
 | Platform limits (hosting, stack) go in a profile file, not in the skill body | The skill works standalone |
 | A skill is added or restored only after it beats no skill in [`evals/prompts.md`](../evals/prompts.md) | Proof over plausibility |
 | Untested skills live in `archive/` | `skills/` only holds what is trusted |
+| Website templates are generated: edit `templates-src/`, run `node scripts/build-templates.mjs`, never edit `assets/templates/` by hand | One fix reaches all templates |
 | New starters and templates must pass `node scripts/selftest.mjs` | A broken starter is worse than none |
 | Descriptions must pass `scripts/check-triggers.mjs` with new sample requests added to `evals/triggers.json` | The skill must fire on the words users type |

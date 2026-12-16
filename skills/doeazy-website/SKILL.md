@@ -1,12 +1,12 @@
 ---
 name: doeazy-website
-description: Designs and builds a polished, responsive website, landing page or invitation page from a short chat prompt, and keeps adapting it as the user asks for more. Covers birthday, baby shower, anniversary and wedding invites, college events (symposium, fest, hackathon), workshops, webinars, meetups, community events, launches and simple personal or business pages. Use when the user asks to create, extend or restyle a website, landing page, event page or invite site in chat. Works as plain HTML with no account; Doeazy hosting limits are optional.
+description: Designs and builds a polished, responsive website, landing page or invitation page from a short chat prompt, and keeps adapting it as the user asks for more. Covers birthday, baby shower, anniversary and wedding invites, college events (symposium, fest, hackathon, farewell), workshops, webinars, meetups, community events, launches, portfolios and simple personal or small-business pages (shop, bakery, service), with RSVP or WhatsApp ordering built in. Use when the user asks to create, extend or restyle a website, landing page, event page or invite site in chat. Works as plain HTML with no account; Doeazy hosting limits are optional.
 license: MIT
 metadata:
-  version: "0.4"
+  version: "0.5"
 ---
 
-# Doeazy Website (v0.4)
+# Doeazy Website (v0.5)
 
 Listen to the prompt, build what it asks for in the style it implies, keep adapting. Method, safety and export: [`doeazy-design-core`](../doeazy-design-core/SKILL.md). **Build first, then show the brief.**
 
@@ -32,13 +32,27 @@ Pull every signal from the prompt before choosing anything.
 
 All signals, conflicts and the add-later protocol: [prompt-adaptation](references/prompt-adaptation.md).
 
-## 2. Start from the starter
+## 2. Pick a template, fill it, restyle it
 
-Copy [`assets/starter.html`](assets/starter.html): one file, all text in a single `content` object, colour and type as variables, an image slot that shows a tidy placeholder, a time-aware countdown, a sticky action button, reduced-motion safe. Fill the content, change the tokens, add or remove sections. Do not rebuild the structure.
+Start from the nearest one, never a blank page. All are single files in [`assets/templates/`](assets/templates/).
 
-Closer starting points, each with calendar download, share button, countdown and a language toggle already working: [`birthday`](assets/templates/birthday.html), [`symposium`](assets/templates/symposium.html), [`workshop`](assets/templates/workshop.html), [`wedding`](assets/templates/wedding.html). Pick the nearest, fill the `data` block, change the theme if the prompt asks for another feel (all themes: [themes.css](../doeazy-design-core/assets/themes.css)). To add a language, copy the `en` block under `langs`.
+| The prompt is about | Template | Ships with theme |
+| :--- | :--- | :--- |
+| Kids or adult birthday party | [`birthday`](assets/templates/birthday.html) | playful-pastel |
+| Wedding, engagement | [`wedding`](assets/templates/wedding.html) | floral-elegant |
+| Anniversary, family celebration | [`anniversary`](assets/templates/anniversary.html) | dark-luxe |
+| Baby shower, housewarming, small gathering | [`baby-shower`](assets/templates/baby-shower.html) | soft-calm |
+| College fest, symposium, conference | [`symposium`](assets/templates/symposium.html) | tech-bold |
+| Hackathon, coding contest | [`hackathon`](assets/templates/hackathon.html) | tech-bold |
+| Workshop, webinar, meetup, class | [`workshop`](assets/templates/workshop.html) | modern-minimal |
+| Farewell, reunion, club event | [`farewell`](assets/templates/farewell.html) | retro-poster |
+| Personal portfolio, one-page profile | [`portfolio`](assets/templates/portfolio.html) | modern-minimal |
+| Shop, bakery, service, local business | [`small-business`](assets/templates/small-business.html) | playful-pastel |
+| Nothing close | [`starter.html`](assets/starter.html), the minimal base | tech-bold |
 
-Need more? Components and effects: [ui-components](references/ui-components.md). Presets: [design-playbook](references/design-playbook.md). Facts each use case needs: [use-cases](references/use-cases.md).
+Fill the `data` block at the top ([every field](references/data-fields.md)). Already working, no server: RSVP that opens WhatsApp or email with a prefilled message, add to calendar, share, directions, photo gallery with lightbox, countdown with before, during and after states, language toggle, text-size button, skip link. Delete sections that do not fit and add ones that do.
+
+Different feel? Change `data-theme` and paste that theme's tokens (all in [themes.css](../doeazy-design-core/assets/themes.css)). Need more parts? [ui-components](references/ui-components.md), [design-playbook](references/design-playbook.md), [use-cases](references/use-cases.md).
 
 ## 3. Ask only what is missing
 
@@ -70,7 +84,17 @@ UX details (3-second facts, time states, privacy, weight): [ux-insights](referen
 | Time states | A passed date is handled |
 | Privacy | No address, child's photo or guest list the user did not ask to show |
 
-With tools, run `node ../doeazy-design-core/scripts/check-design.mjs --final <file>` and fix every error. Then score with the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md).
+### Tools (assistant can run commands)
+
+| Step | Do |
+| :--- | :--- |
+| User sent photos | Give them [`assets/tools/prep-photos.html`](assets/tools/prep-photos.html) to open on their own device: it straightens, resizes, strips location data, and prints the gallery data to paste back |
+| Content check | `node ../doeazy-design-core/scripts/check-design.mjs --final page.html`, fix every error |
+| Phone, tablet and laptop check | `node scripts/check-layout.mjs page.html` ([script](scripts/check-layout.mjs)): sideways scroll, tap targets, tiny text, first screen |
+| Link preview picture | `node scripts/make-share-image.mjs page.html` makes `share.png` (1200 × 630). Update `<title>`, description and `og:title` to match |
+| See each state | Open `page.html?phase=after` (or `before`, `during`) |
+
+Then score with the critique rubric in [design-directions](../doeazy-design-core/references/design-directions.md).
 
 ### Safety
 

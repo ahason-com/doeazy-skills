@@ -2,6 +2,25 @@
 
 Newest first. Versions are `0.x` until the skills are stable.
 
+## 0.5 (2026-12-17)
+
+Website skill only. Ten iterations.
+
+| # | Added |
+| :--- | :--- |
+| 1 | One-source template engine (`templates-src/`, `scripts/build-templates.mjs`). A fix to the engine reaches every template; `--check` fails if a template is stale |
+| 2 | Six more templates, ten in total: baby-shower, anniversary, hackathon, farewell, portfolio, small-business. Feature switches for pages that need no countdown or calendar |
+| 3 | RSVP form with no server: opens WhatsApp or email with a prefilled message, or copies it. Get-directions button |
+| 4 | Photo gallery with a keyboard-friendly lightbox. Empty slots vanish once one real photo exists |
+| 5 | Before, during and after states, RSVP deadline, `?phase=` preview. After the event the page says thank you and stops asking for RSVPs |
+| 6 | Skip link, text-size button, `noscript` fallback, optional venue reveal, and a check that `<title>` matches the page title |
+| 7 | `prep-photos.html`: resizes, straightens, strips location data, saves light WebP, prints gallery data. Runs on the user's device |
+| 8 | `make-share-image.mjs`: the 1200 × 630 picture shown when the link is shared, drawn from the page's own text and colours |
+| 9 | `check-layout.mjs`: real Chrome at 360, 768 and 1280 px, reports sideways scroll, small tap targets, tiny text, first screen |
+| 10 | Template chooser and `data-fields.md`, website evals, trigger queries, selftest covers all of it |
+
+Bugs found and fixed on the way: `hidden` buttons stayed visible because a class overrode the attribute (templates and photo tool), and a bakery request tied between two skills until the description named ordering.
+
 ## 0.4 (2026-12-17)
 
 Ten staged iterations aimed at output users can use at once, and at checks a machine can run.

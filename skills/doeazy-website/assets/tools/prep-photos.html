@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare photos for your site</title>
+<style>
+  :root { --bg:#ffffff; --surface:#f1f5f9; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --on-accent:#ffffff; }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.6 system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 44rem; margin: 0 auto; padding: 1.5rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .drop { border: 3px dashed var(--muted); border-radius: 16px; padding: 2rem 1rem; text-align: center; background: var(--surface); }
+  .drop.over { border-color: var(--accent); }
+  .btn { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: .8rem 1.4rem; min-height: 44px; font: 700 1rem inherit; cursor: pointer; margin: .25rem .25rem 0 0; text-decoration: none; display: inline-block; }
+  .btn:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  li { background: var(--surface); border-radius: 12px; padding: .75rem 1rem; display: grid; grid-template-columns: 64px 1fr; gap: .75rem; align-items: center; }
+  li img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+  small { color: var(--muted); display: block; }
+  .warn { color: #b45309; font-weight: 600; }
+  textarea { width: 100%; min-height: 8rem; font: .85rem ui-monospace, Consolas, monospace; padding: .5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prepare photos for your site</h1>
+  <p>Everything happens on this device. Nothing is uploaded. Photos are straightened, resized, saved as light WebP files, and <b>location and camera details are removed</b>.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="pick" accept="image/*" multiple hidden>
+    <b>Choose photos</b> or drop them here
+    <small>Send originals. In WhatsApp, share photos as "Document" so they stay sharp.</small>
+  </label>
+
+  <p><button class="btn" id="all" type="button" hidden>Download all files</button></p>
+  <ul id="list" aria-live="polite"></ul>
+
+  <div id="dataBox" hidden>
+    <h2>Gallery data</h2>
+    <p>Copy this into the <code>gallery</code> section of your page. Add a short description in <code>alt</code> for each photo.</p>
+    <textarea id="data" readonly></textarea>
+    <button class="btn" id="copy" type="button">Copy</button>
+  </div>
+</main>
+
+<script>
+  const WIDTHS = [1600, 800];       // large for the hero and lightbox, small for the grid
+  const QUALITY = 0.82;
+  const $ = (id) => document.getElementById(id);
+  const kb = (n) => (n / 1024).toFixed(0) + " KB";
+  let counter = 0; const outputs = [];
+
+  async function toBlob(canvas) {
+    const webp = await new Promise((r) => canvas.toBlob(r, "image/webp", QUALITY));
+    if (webp && webp.type === "image/webp") return { blob: webp, ext: "webp" };
+    return { blob: await new Promise((r) => canvas.toBlob(r, "image/jpeg", QUALITY)), ext: "jpg" };
+  }
+
+  // Redrawing onto a canvas drops all metadata (location, camera, time). imageOrientation fixes sideways photos.
+  async function processOne(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const n = String(++counter).padStart(2, "0");
+    const made = [];
+    for (const w of WIDTHS) {
+      const width = Math.min(w, bmp.width), height = Math.round(bmp.height * (width / bmp.width));
+      if (made.some((m) => m.width === width)) continue;       // do not upscale or duplicate
+      const c = document.createElement("canvas"); c.width = width; c.height = height;
+      c.getContext("2d").drawImage(bmp, 0, 0, width, height);
+      const { blob, ext } = await toBlob(c);
+      made.push({ width, height, blob, ext, name: `photo-${n}-${width}.${ext}` });
+    }
+    return { file, n, bmp: { width: bmp.width, height: bmp.height }, made };
+  }
+
+  function show(r) {
+    const li = document.createElement("li");
+    const img = document.createElement("img"); img.alt = ""; img.src = URL.createObjectURL(r.made[r.made.length - 1].blob);
+    const box = document.createElement("div");
+    const total = r.made.reduce((s, m) => s + m.blob.size, 0);
+    box.innerHTML = `<b>${r.file.name.replace(/</g, "&lt;")}</b><small>${r.bmp.width} × ${r.bmp.height}, ${kb(r.file.size)} → ${r.made.map((m) => `${m.width}px ${kb(m.blob.size)}`).join(", ")}</small>`;
+    if (r.bmp.width < 1200) box.innerHTML += `<small class="warn">Small photo (${r.bmp.width}px wide). Fine in the grid, soft as a full-width hero. Send the original if you have it.</small>`;
+    for (const m of r.made) {
+      const a = document.createElement("a"); a.className = "btn"; a.textContent = `Save ${m.width}px`; a.download = m.name; a.href = URL.createObjectURL(m.blob); box.appendChild(a);
+    }
+    li.append(img, box); $("list").appendChild(li);
+  }
+
+  async function processFiles(files) {
+    for (const f of [...files].filter((f) => f.type.startsWith("image/"))) {
+      try { const r = await processOne(f); outputs.push(r); show(r); }
+      catch { const li = document.createElement("li"); li.textContent = `Could not read ${f.name}. Try exporting it as JPG first.`; $("list").appendChild(li); }
+    }
+    if (outputs.length) {
+      $("all").hidden = false; $("dataBox").hidden = false;
+      $("data").value = JSON.stringify(outputs.map((r) => {
+        const small = r.made[r.made.length - 1], large = r.made[0];
+        return { src: `assets/${small.name}`, full: `assets/${large.name}`, alt: "", caption: "", focus: "50% 50%" };
+      }), null, 2);
+    }
+  }
+
+  $("pick").onchange = (e) => processFiles(e.target.files);
+  $("drop").ondragover = (e) => { e.preventDefault(); $("drop").classList.add("over"); };
+  $("drop").ondragleave = () => $("drop").classList.remove("over");
+  $("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); processFiles(e.dataTransfer.files); };
+  $("all").onclick = () => document.querySelectorAll("li a.btn").forEach((a, i) => setTimeout(() => a.click(), i * 250));
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("data").value); $("copy").textContent = "Copied"; } catch { $("data").select(); } };
+</script>
+</body>
+</html>

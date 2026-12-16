@@ -23,7 +23,22 @@ const run = (label, args) => {
 
 run("skill format and links", [join(root, "scripts", "validate-skills.mjs")]);
 run("trigger smoke test", [join(root, "scripts", "check-triggers.mjs")]);
+run("website templates are built from source", [join(root, "scripts", "build-templates.mjs"), "--check"]);
 for (const dir of ["skills"]) run(`design check: every asset under ${dir}/`, [join(core, "check-design.mjs"), join(root, dir)]);
+
+// Layout check on every template at phone, tablet and laptop width (needs Chrome or Edge).
+import { readdirSync } from "node:fs";
+const tplDir = join(root, "skills", "doeazy-website", "assets", "templates");
+const layout = join(root, "skills", "doeazy-website", "scripts", "check-layout.mjs");
+const pages = [join(root, "skills", "doeazy-website", "assets", "starter.html"), ...readdirSync(tplDir).map((f) => join(tplDir, f))];
+let layoutFail = 0, layoutSkip = false;
+for (const f of pages) {
+  const r = spawnSync(node, [layout, f], { encoding: "utf8" });
+  if (r.status === 3) { layoutSkip = true; break; }
+  if (r.status !== 0) { layoutFail++; console.log(`FAIL  layout ${f.slice(root.length + 1)}\n${r.stdout}`); }
+}
+console.log(layoutSkip ? "SKIP  layout check (no Chrome or Edge found)" : `${layoutFail ? "FAIL" : "PASS"}  layout check on ${pages.length} pages at 360, 768 and 1280 px`);
+failed += layoutFail;
 
 // Real exports, only when a browser exists.
 const tmp = mkdtempSync(join(tmpdir(), "doeazy-selftest-"));
@@ -38,6 +53,12 @@ for (const [label, input, out, extra, minBytes] of jobs) {
   const ok = r.status === 0 && existsSync(join(tmp, out)) && statSync(join(tmp, out)).size > minBytes;
   console.log(`${ok ? "PASS" : "FAIL"}  export ${label}`);
   if (!ok) failed++;
+}
+{
+  const r = spawnSync(node, [join(root, "skills", "doeazy-website", "scripts", "make-share-image.mjs"), join(tplDir, "hackathon.html"), join(tmp, "share.png")], { encoding: "utf8" });
+  const ok = r.status === 0 && existsSync(join(tmp, "share.png")) && statSync(join(tmp, "share.png")).size > 5000;
+  if (r.status !== 0 && /No Chrome/.test(r.stderr)) console.log("SKIP  share image (no Chrome or Edge found)");
+  else { console.log(`${ok ? "PASS" : "FAIL"}  share image 1200x630`); if (!ok) failed++; }
 }
 rmSync(tmp, { recursive: true, force: true });
 

@@ -1,0 +1,844 @@
+{
+  "common": {
+    "label": "English",
+    "actionLabel": "Reply on WhatsApp",
+    "calLabel": "Add to calendar",
+    "shareLabel": "Share",
+    "photoHint": "Photo slot: send a photo to fill this",
+    "copied": "Link copied",
+    "after": "Thank you for celebrating with us.",
+    "during": "Happening now",
+    "days": "days",
+    "hoursLabel": "hours",
+    "min": "min",
+    "directionsLabel": "Get directions",
+    "rsvpName": "Your name",
+    "rsvpGuests": "How many people?",
+    "rsvpNote": "A note for the host",
+    "rsvpOptional": "Optional",
+    "rsvpSend": "Send RSVP",
+    "rsvpTemplate": "RSVP for {title}: {name}, {guests} guest(s). {note}",
+    "rsvpCopied": "Message copied. Paste it to the host.",
+    "lbClose": "Close",
+    "lbPrev": "Previous",
+    "lbNext": "Next",
+    "emptyPhoto": "Add a photo",
+    "afterTagline": "Thank you to everyone who came. Here are the memories.",
+    "rsvpClosed": "RSVPs are now closed.",
+    "skip": "Skip to content",
+    "sizeLabel": "Larger text",
+    "placeHidden": "Venue shared closer to the date"
+  },
+  "templates": {
+    "birthday": {
+      "theme": "playful-pastel",
+      "start": "2027-03-06T16:00:00",
+      "hours": 3,
+      "desc": "You are invited to a dinosaur birthday party.",
+      "css": "  .float { position: absolute; border-radius: 50% 50% 48% 48%; width: 3.2rem; height: 4rem; opacity: .85; animation: bob 5s ease-in-out infinite; }\n  .float.a { background: var(--accent); right: 6%; top: 10%; }\n  .float.b { background: #f59e0b; right: 16%; top: 22%; animation-delay: -2s; width: 2.6rem; height: 3.3rem; }\n  .float.c { background: #14b8a6; right: 4%; top: 34%; animation-delay: -3.5s; width: 2.2rem; height: 2.8rem; }\n  @keyframes bob { 50% { transform: translateY(-14px); } }",
+      "hero": "  <div aria-hidden=\"true\"><span class=\"float a\"></span><span class=\"float b\"></span><span class=\"float c\"></span></div>\n",
+      "lang": {
+        "kicker": "You're invited",
+        "title": "[Child's name]'s Dinosaur Party",
+        "tagline": "Roar! Come and celebrate with cake, games and a treasure hunt.",
+        "dateText": "[Date], [time]",
+        "placeText": "[Venue]",
+        "sections": [
+          {
+            "type": "list",
+            "title": "The plan",
+            "items": [
+              "Welcome and dino games",
+              "Treasure hunt",
+              "Cake time",
+              "Return gifts"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Good to know",
+            "items": [
+              "[Parking or travel note]",
+              "[What to bring, if anything]",
+              "Please reply so we can plan the cake"
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Questions",
+            "items": [
+              {
+                "q": "Can siblings come?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "Is food provided?",
+                "a": "[Your answer]"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "symposium": {
+      "theme": "tech-bold",
+      "start": "2027-02-12T09:30:00",
+      "hours": 8,
+      "desc": "Two days of talks, contests and workshops.",
+      "css": "  .hero h1 { letter-spacing: -.02em; }\n  td:first-child { font-family: ui-monospace, Consolas, monospace; }",
+      "hero": "",
+      "lang": {
+        "kicker": "[College name] presents",
+        "title": "[Symposium name]",
+        "tagline": "Talks, contests and hands-on workshops. Free for students.",
+        "dateText": "[Date range]",
+        "placeText": "[Venue]",
+        "actionLabel": "Register",
+        "sections": [
+          {
+            "type": "schedule",
+            "title": "Day 1",
+            "items": [
+              {
+                "time": "[Time]",
+                "title": "Opening session",
+                "note": "[Chief guest]"
+              },
+              {
+                "time": "[Time]",
+                "title": "Keynote",
+                "note": "[Speaker]"
+              },
+              {
+                "time": "[Time]",
+                "title": "Workshops",
+                "note": "[Track names]"
+              }
+            ]
+          },
+          {
+            "type": "people",
+            "title": "Speakers",
+            "items": [
+              {
+                "name": "[Speaker name]",
+                "role": "[Role, organisation]"
+              },
+              {
+                "name": "[Speaker name]",
+                "role": "[Role, organisation]"
+              },
+              {
+                "name": "[Speaker name]",
+                "role": "[Role, organisation]"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Contests",
+            "items": [
+              "[Contest one]",
+              "[Contest two]",
+              "[Contest three]"
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "FAQ",
+            "items": [
+              {
+                "q": "Who can join?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "Is there a fee?",
+                "a": "[Your answer]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "workshop": {
+      "theme": "modern-minimal",
+      "start": "2027-02-20T10:00:00",
+      "hours": 4,
+      "desc": "A hands-on workshop for beginners.",
+      "css": "  .hero { min-height: 70vh; }",
+      "hero": "",
+      "lang": {
+        "kicker": "[Organiser] workshop",
+        "title": "[Workshop title]",
+        "tagline": "Learn by doing. No experience needed.",
+        "dateText": "[Date], [time] ([time zone])",
+        "placeText": "[Venue or online]",
+        "actionLabel": "Save your seat",
+        "sections": [
+          {
+            "type": "list",
+            "title": "You will learn",
+            "items": [
+              "[Outcome one]",
+              "[Outcome two]",
+              "[Outcome three]"
+            ]
+          },
+          {
+            "type": "timeline",
+            "title": "Agenda",
+            "items": [
+              {
+                "when": "[Time]",
+                "title": "Welcome and setup",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Hands-on session",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Q and A",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "people",
+            "title": "Your trainer",
+            "items": [
+              {
+                "name": "[Trainer name]",
+                "role": "[One line about them, in their words]"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Before you come",
+            "items": [
+              {
+                "q": "What should I bring?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "Will there be a recording?",
+                "a": "[Your answer]"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "wedding": {
+      "theme": "floral-elegant",
+      "start": "2027-04-10T17:00:00",
+      "hours": 5,
+      "desc": "We would be delighted to celebrate with you.",
+      "css": "  h1 { font-weight: 600; font-style: italic; }\n  .hero { text-align: center; justify-items: center; }\n  .hero .facts, .hero .row { justify-content: center; }",
+      "hero": "",
+      "lang": {
+        "kicker": "Together with our families",
+        "title": "[Name] & [Name]",
+        "tagline": "We would be delighted to celebrate with you.",
+        "dateText": "[Date]",
+        "placeText": "[Venue, city]",
+        "actionLabel": "Reply to the invitation",
+        "sections": [
+          {
+            "type": "timeline",
+            "title": "The day",
+            "items": [
+              {
+                "when": "[Time]",
+                "title": "[Event name]",
+                "note": "[Place]"
+              },
+              {
+                "when": "[Time]",
+                "title": "[Event name]",
+                "note": "[Place]"
+              },
+              {
+                "when": "[Time]",
+                "title": "[Event name]",
+                "note": "[Place]"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Good to know",
+            "items": [
+              "[Travel and stay note]",
+              "[Dress note, if any]",
+              "[Contact for questions]"
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "hackathon": {
+      "theme": "tech-bold",
+      "start": "2027-02-27T10:00:00",
+      "hours": 24,
+      "desc": "A 24 hour build event for student teams.",
+      "css": "  h1 { font-family: ui-monospace, Consolas, monospace; letter-spacing: -.03em; }\n  .hero { background-image: linear-gradient(var(--surface) 1px, transparent 1px), linear-gradient(90deg, var(--surface) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }",
+      "hero": "",
+      "lang": {
+        "kicker": "[College or club name] presents",
+        "title": "[Hackathon name]",
+        "tagline": "Build something real in one weekend. Teams of up to [number].",
+        "dateText": "[Date], [start time]",
+        "placeText": "[Venue]",
+        "actionLabel": "Register your team",
+        "sections": [
+          {
+            "type": "list",
+            "title": "Tracks",
+            "items": [
+              "[Track one]",
+              "[Track two]",
+              "[Track three]"
+            ]
+          },
+          {
+            "type": "timeline",
+            "title": "Schedule",
+            "items": [
+              {
+                "when": "[Time]",
+                "title": "Check-in and kickoff",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Hacking begins",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Demos and judging",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Prizes",
+            "items": [
+              "[Prize, only if confirmed]",
+              "[Prize, only if confirmed]"
+            ]
+          },
+          {
+            "type": "people",
+            "title": "Mentors and judges",
+            "items": [
+              {
+                "name": "[Name]",
+                "role": "[Role, organisation]"
+              },
+              {
+                "name": "[Name]",
+                "role": "[Role, organisation]"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Rules",
+            "items": [
+              {
+                "q": "Who can take part?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "What should we bring?",
+                "a": "[Your answer]"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "baby-shower": {
+      "theme": "soft-calm",
+      "start": "2027-03-20T15:00:00",
+      "hours": 3,
+      "desc": "You are invited to a baby shower.",
+      "css": "  .hero { text-align: center; justify-items: center; }\n  .hero .facts, .hero .row { justify-content: center; }",
+      "hero": "",
+      "lang": {
+        "kicker": "Baby shower",
+        "title": "Celebrating [Parent names]",
+        "tagline": "Join us for good food, games and warm wishes.",
+        "dateText": "[Date], [time]",
+        "placeText": "[Venue]",
+        "actionLabel": "Reply on WhatsApp",
+        "sections": [
+          {
+            "type": "list",
+            "title": "The plan",
+            "items": [
+              "Welcome and refreshments",
+              "Games",
+              "Cake",
+              "Photos"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Gifts",
+            "items": [
+              "[Registry or wish list link, or say gifts are optional]"
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Questions",
+            "items": [
+              {
+                "q": "Is there a dress code?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "Can I bring a plus one?",
+                "a": "[Your answer]"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "anniversary": {
+      "theme": "dark-luxe",
+      "start": "2027-05-15T19:00:00",
+      "hours": 4,
+      "desc": "Join us to celebrate an anniversary.",
+      "css": "  h1 { font-style: italic; font-weight: 600; }",
+      "hero": "",
+      "lang": {
+        "kicker": "Celebrating together",
+        "title": "[Name] & [Name]: [Number] years",
+        "tagline": "An evening with the people who made it special.",
+        "dateText": "[Date], [time]",
+        "placeText": "[Venue]",
+        "actionLabel": "Reply to the invitation",
+        "sections": [
+          {
+            "type": "timeline",
+            "title": "The evening",
+            "items": [
+              {
+                "when": "[Time]",
+                "title": "Arrival",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Dinner",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "A few words and cake",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Good to know",
+            "items": [
+              "[Parking or travel note]",
+              "[Dress note, if any]",
+              "[Contact for questions]"
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "farewell": {
+      "theme": "retro-poster",
+      "start": "2027-04-24T16:00:00",
+      "hours": 3,
+      "desc": "A farewell for the outgoing batch.",
+      "css": "  h1 { text-transform: uppercase; letter-spacing: -.01em; }",
+      "hero": "",
+      "lang": {
+        "kicker": "[College or department]",
+        "title": "Farewell, [Batch name]",
+        "tagline": "One last evening of memories, music and thank-yous.",
+        "dateText": "[Date], [time]",
+        "placeText": "[Venue]",
+        "actionLabel": "I will be there",
+        "sections": [
+          {
+            "type": "timeline",
+            "title": "Programme",
+            "items": [
+              {
+                "when": "[Time]",
+                "title": "Welcome",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Performances",
+                "note": ""
+              },
+              {
+                "when": "[Time]",
+                "title": "Memories and dinner",
+                "note": ""
+              }
+            ]
+          },
+          {
+            "type": "people",
+            "title": "Hosted by",
+            "items": [
+              {
+                "name": "[Name]",
+                "role": "[Role]"
+              },
+              {
+                "name": "[Name]",
+                "role": "[Role]"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Questions",
+            "items": [
+              {
+                "q": "Can guests join?",
+                "a": "[Your answer]"
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "title": "Photos",
+            "items": [
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              },
+              {
+                "src": "",
+                "alt": "",
+                "caption": "",
+                "focus": "50% 50%"
+              }
+            ]
+          },
+          {
+            "type": "rsvp",
+            "title": "Will you come?"
+          }
+        ]
+      }
+    },
+    "portfolio": {
+      "theme": "modern-minimal",
+      "start": "2027-01-01T00:00:00",
+      "hours": 1,
+      "desc": "Personal portfolio and contact page.",
+      "css": "  .hero { min-height: 70vh; }",
+      "hero": "",
+      "features": {
+        "countdown": false,
+        "calendar": false
+      },
+      "lang": {
+        "kicker": "[Your role]",
+        "title": "[Your name]",
+        "tagline": "One honest sentence about what you do and who for.",
+        "dateText": "",
+        "placeText": "[City or remote]",
+        "actionLabel": "Get in touch",
+        "shareLabel": "Share",
+        "sections": [
+          {
+            "type": "list",
+            "title": "What I do",
+            "items": [
+              "[Skill or service]",
+              "[Skill or service]",
+              "[Skill or service]"
+            ]
+          },
+          {
+            "type": "people",
+            "title": "Selected work",
+            "items": [
+              {
+                "name": "[Project name]",
+                "role": "[One line about it, in your words]"
+              },
+              {
+                "name": "[Project name]",
+                "role": "[One line about it, in your words]"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Contact",
+            "items": [
+              "[Email]",
+              "[Profile link]"
+            ]
+          }
+        ]
+      }
+    },
+    "small-business": {
+      "theme": "playful-pastel",
+      "start": "2027-01-01T00:00:00",
+      "hours": 1,
+      "desc": "Local business page with hours and ordering.",
+      "css": "  .hero { min-height: 70vh; }",
+      "hero": "",
+      "features": {
+        "countdown": false,
+        "calendar": false
+      },
+      "lang": {
+        "kicker": "[Type of business]",
+        "title": "[Business name]",
+        "tagline": "One line on what makes it yours.",
+        "dateText": "[Opening hours]",
+        "placeText": "[Area or address]",
+        "actionLabel": "Order on WhatsApp",
+        "sections": [
+          {
+            "type": "list",
+            "title": "What we offer",
+            "items": [
+              "[Item], [price]",
+              "[Item], [price]",
+              "[Item], [price]"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Find us",
+            "items": [
+              "[Area or landmark]",
+              "[Opening hours]",
+              "[Phone or WhatsApp]"
+            ]
+          },
+          {
+            "type": "faq",
+            "title": "Good to know",
+            "items": [
+              {
+                "q": "Do you deliver?",
+                "a": "[Your answer]"
+              },
+              {
+                "q": "How do I order?",
+                "a": "[Your answer]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

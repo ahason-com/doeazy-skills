@@ -63,6 +63,9 @@ for (const f of files) {
     if (!/<meta[^>]*name=["']viewport["']/i.test(t)) out("error", f, "missing viewport meta (breaks phones)");
     if (!/<title>[^<]+<\/title>/i.test(t)) out("error", f, "missing <title>");
     for (const m of t.matchAll(/<img\b[^>]*>/gi)) if (!/\balt\s*=/.test(m[0])) out("error", f, "image without alt text");
+    const htmlTitle = t.match(/<title>([^<]*)<\/title>/i)?.[1]?.replace(/&amp;/g, "&");
+    const dataTitle = t.match(/"title":\s*"((?:[^"\\]|\\.)*)"/)?.[1];
+    if (htmlTitle && dataTitle && htmlTitle !== dataTitle) out("warn", f, `<title> "${htmlTitle}" differs from the page title "${dataTitle}" (chat link previews use <title>, og:title and the description: update all three)`);
     if (/<h1\b/i.test(t) && (t.match(/<h1\b/gi) || []).length > 1) out("warn", f, "more than one <h1>");
     if (/(animation|transition)\s*:/.test(t) && !/prefers-reduced-motion/.test(t)) out("warn", f, "motion without a prefers-reduced-motion rule");
     if (/<form\b/i.test(t) && /action\s*=\s*["']https?:/i.test(t)) out("warn", f, "form posts to the web (static sites cannot collect submissions)");
@@ -74,7 +77,9 @@ for (const f of files) {
   }
 
   // Placeholders and invented-looking filler.
-  const ph = t.match(/\[(?:Name|Child|Date|Venue|Time|Place|Your|Speaker|Event|Outcome|Contest|Trainer|College|Organiser|Workshop|Symposium)[^\]]{0,40}\]|lorem ipsum|EVENT TITLE|ORGANISER OR OCCASION|DAY, DATE, TIME|VENUE OR ONLINE|NAME\(S\)|ONE CALL TO ACTION|Your Name Here/i);
+  const ph = t.match(/\[[A-Z][a-z][A-Za-z' ,&\/()-]{1,38}\]|lorem ipsum|EVENT TITLE|ORGANISER OR OCCASION|DAY, DATE, TIME|VENUE OR ONLINE|NAME\(S\)|ONE CALL TO ACTION|Your Name Here/i);
+  if (final && /"src":\s*""/.test(t)) out("error", f, "empty photo slot left in the gallery (add photos or delete the gallery section)");
+  if (final && /hero:\s*\{\s*src:\s*""(?![^}]*hide:\s*true)/.test(t)) out("error", f, "empty hero photo slot (add a photo or set hide: true)");
   if (/lorem ipsum/i.test(t)) out("error", f, "lorem ipsum found");
   else if (ph) out(final ? "error" : "note", f, `placeholder left: "${ph[0]}"${final ? "" : " (fine in a template, fix before delivery)"}`);
   if (/(\d{3}[-\s]?\d{3}[-\s]?\d{4}|555-\d{4})/.test(t.replace(/\d{4}-\d{2}-\d{2}T[\d:]+/g, ""))) out("warn", f, "phone-like number found (is it the user's?)");

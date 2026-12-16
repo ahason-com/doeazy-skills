@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-minimal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your name]</title>
+<meta name="description" content="Personal portfolio and contact page.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="[Your name]">
+<meta property="og:description" content="Personal portfolio and contact page.">
+<meta property="og:image" content="share.png"><!-- make it: node scripts/make-share-image.mjs this-file.html. After hosting, use the full https address. -->
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Tokens (theme: modern-minimal). Swap the block to restyle; all 8 themes are in doeazy-design-core/assets/themes.css */
+  :root {
+    --bg:#ffffff;
+    --surface:#f1f5f9;
+    --ink:#0f172a;
+    --muted:#475569;
+    --accent:#0f766e;
+    --on-accent:#ffffff;
+    --display: system-ui, "Segoe UI", Arial, sans-serif;
+    --body: system-ui, "Segoe UI", Arial, sans-serif;
+    --space: clamp(1.25rem, 4vw, 3rem); --radius: 16px;
+  }
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--accent); color: var(--on-accent); padding: .5rem 1rem; border-radius: 8px; }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--body); padding-bottom: 5rem; }
+  main { max-width: 62rem; margin: 0 auto; padding: 0 var(--space); }
+  section { padding: calc(var(--space) * 1.2) 0; }
+  h1 { font: 800 clamp(2.3rem, 8vw, 5rem)/1.05 var(--display); margin: 0 0 .75rem; text-wrap: balance; }
+  h2 { font: 700 1.6rem/1.2 var(--display); margin: 0 0 1rem; }
+  p, li { max-width: 65ch; }
+  .hero { min-height: 88vh; display: grid; align-content: center; gap: 1rem; position: relative; }
+  .kicker { color: var(--accent); letter-spacing: .15em; text-transform: uppercase; font-weight: 700; font-size: .85rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; background: var(--accent); color: var(--on-accent); padding: .8rem 1.4rem; min-height: 44px; border: 0; border-radius: 999px; font: 700 1rem var(--body); text-decoration: none; cursor: pointer; transition: transform .15s; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  .card small { display: block; color: var(--muted); }
+  .count { display: flex; gap: 1.25rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .count b { display: block; font-size: 2rem; color: var(--ink); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .75rem .5rem; border-bottom: 1px solid var(--surface); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  ol.timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 3px solid var(--accent); display: grid; gap: 1.25rem; }
+  ol.timeline small { display: block; color: var(--muted); }
+  details { background: var(--surface); border-radius: var(--radius); padding: .9rem 1.25rem; margin-bottom: .75rem; }
+  summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  .slot { aspect-ratio: 16/9; border-radius: var(--radius); background: var(--surface); display: grid; place-items: center; color: var(--muted); overflow: hidden; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+  .sticky { position: fixed; inset: auto 0 0 0; padding: .7rem var(--space); background: var(--bg); box-shadow: 0 -1px 0 var(--surface); text-align: center; }
+  form.rsvp { display: grid; gap: .9rem; max-width: 28rem; }
+  form.rsvp label { display: grid; gap: .3rem; font-weight: 600; }
+  form.rsvp input, form.rsvp textarea { font: inherit; padding: .7rem .9rem; min-height: 44px; border-radius: 10px; border: 2px solid var(--muted); background: var(--bg); color: var(--ink); }
+  form.rsvp input:focus-visible, form.rsvp textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  form.rsvp small { color: var(--muted); font-weight: 400; }
+  .gallery { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+  .g { padding: 0; border: 0; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; background: var(--surface); cursor: zoom-in; color: var(--muted); font: inherit; display: grid; place-items: center; }
+  .g img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .g:hover img { transform: scale(1.04); }
+  .g.empty { border: 2px dashed var(--muted); cursor: default; }
+  dialog#lb { border: 0; border-radius: var(--radius); background: var(--bg); color: var(--ink); max-width: min(92vw, 60rem); padding: 1rem; }
+  dialog#lb::backdrop { background: #000c; }
+  dialog#lb img { max-width: 100%; max-height: 70vh; display: block; margin: .5rem auto; border-radius: 8px; }
+  dialog#lb p { margin: .25rem 0 .75rem; text-align: center; color: var(--muted); }
+  body[data-phase="after"] .hide-after { display: none !important; }
+  .thanks { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+  #toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: .5rem 1rem; border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  .hero { min-height: 70vh; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .float { animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" id="skip" href="#main"></a>
+<main id="main">
+<header class="hero">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p id="tagline"></p>
+  <div class="facts"><span id="date"></span><span id="place"></span></div>
+  <div class="count" id="count" aria-live="off"></div>
+  <div class="row">
+    <a class="btn hide-after" id="cta"></a>
+    <a class="btn ghost" id="map" hidden target="_blank" rel="noopener"></a>
+    <button class="btn ghost hide-after" id="cal" type="button"></button>
+    <button class="btn ghost" id="share" type="button"></button>
+    <button class="btn ghost" id="size" type="button">A+</button>
+    <button class="btn ghost" id="lang" type="button" hidden></button>
+  </div>
+  <div class="slot" id="hero"></div>
+</header>
+<div id="sections"></div>
+</main>
+<noscript><p style="padding:1rem">This page needs JavaScript to show its details. Please open it in a web browser.</p></noscript>
+<div class="sticky hide-after"><a class="btn" id="cta2"></a></div>
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="row"><button class="btn ghost" id="lbp" type="button"></button><button class="btn ghost" id="lbn" type="button"></button><button class="btn" id="lbx" type="button"></button></div>
+  <img id="lbimg" alt=""><p id="lbcap"></p>
+</dialog>
+<div id="toast" role="status"></div>
+
+<!-- ============ CONTENT: every editable word lives here. Add a language by copying a block under langs. ============ -->
+<script>
+const data = {
+  revealPlaceHours: 0,           // 0 = always show the venue. e.g. 48 hides it until 48 hours before. This only hides text on screen: anyone can read the file, so for real privacy send the address in a message instead.
+  start: "2027-01-01T00:00:00",            // placeholder date, ISO format. Replace with the user's date.
+  features: {"countdown":false,"calendar":false},        // turn parts off: countdown, calendar, share
+  rsvpBy: "",                    // optional ISO date; after it the RSVP form says RSVPs are closed
+  hours: 1,                      // length of the event, for the calendar file
+  hero: { src: "", alt: "Describe the photo", hide: false },   // "" shows a tidy slot; set hide: true if the user has no photo
+  whatsapp: "",                  // host WhatsApp number with country code, digits only. Turns on the RSVP and action buttons.
+  email: "",                     // optional: RSVP by email if no WhatsApp
+  mapQuery: "",                  // venue name and city, for a Get directions button
+  action: "https://wa.me/",      // wa.me, mailto:, tel: or the organiser's own form link (overridden by whatsapp)
+  langs: {
+    en: {
+      "label": "English",
+      "actionLabel": "Get in touch",
+      "calLabel": "Add to calendar",
+      "shareLabel": "Share",
+      "photoHint": "Photo slot: send a photo to fill this",
+      "copied": "Link copied",
+      "after": "Thank you for celebrating with us.",
+      "during": "Happening now",
+      "days": "days",
+      "hoursLabel": "hours",
+      "min": "min",
+      "directionsLabel": "Get directions",
+      "rsvpName": "Your name",
+      "rsvpGuests": "How many people?",
+      "rsvpNote": "A note for the host",
+      "rsvpOptional": "Optional",
+      "rsvpSend": "Send RSVP",
+      "rsvpTemplate": "RSVP for {title}: {name}, {guests} guest(s). {note}",
+      "rsvpCopied": "Message copied. Paste it to the host.",
+      "lbClose": "Close",
+      "lbPrev": "Previous",
+      "lbNext": "Next",
+      "emptyPhoto": "Add a photo",
+      "afterTagline": "Thank you to everyone who came. Here are the memories.",
+      "rsvpClosed": "RSVPs are now closed.",
+      "skip": "Skip to content",
+      "sizeLabel": "Larger text",
+      "placeHidden": "Venue shared closer to the date",
+      "kicker": "[Your role]",
+      "title": "[Your name]",
+      "tagline": "One honest sentence about what you do and who for.",
+      "dateText": "",
+      "placeText": "[City or remote]",
+      "sections": [
+        {
+          "type": "list",
+          "title": "What I do",
+          "items": [
+            "[Skill or service]",
+            "[Skill or service]",
+            "[Skill or service]"
+          ]
+        },
+        {
+          "type": "people",
+          "title": "Selected work",
+          "items": [
+            {
+              "name": "[Project name]",
+              "role": "[One line about it, in your words]"
+            },
+            {
+              "name": "[Project name]",
+              "role": "[One line about it, in your words]"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Contact",
+          "items": [
+            "[Email]",
+            "[Profile link]"
+          ]
+        }
+      ]
+    },
+  }
+};
+</script>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const codes = Object.keys(data.langs);
+let code = codes[0];
+const F = { countdown: true, calendar: true, share: true, ...data.features };
+
+const renderers = {
+  list:     (s) => `<div class="cards">${s.items.map((t) => `<div class="card">${esc(t)}</div>`).join("")}</div>`,
+  people:   (s) => `<div class="cards">${s.items.map((p) => `<div class="card"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></div>`).join("")}</div>`,
+  schedule: (s) => `<table><tbody>${s.items.map((r) => `<tr><td>${esc(r.time)}</td><td><b>${esc(r.title)}</b><br><small>${esc(r.note)}</small></td></tr>`).join("")}</tbody></table>`,
+  timeline: (s) => `<ol class="timeline">${s.items.map((r) => `<li><b>${esc(r.title)}</b><small>${esc(r.when)}${r.note ? " · " + esc(r.note) : ""}</small></li>`).join("")}</ol>`,
+  rsvp:     (s) => { const L = data.langs[code]; if (data.rsvpBy && Date.now() > new Date(data.rsvpBy).getTime()) return `<p>${esc(L.rsvpClosed)}</p>`; return `<form class="rsvp" id="rsvp">
+    <label>${esc(L.rsvpName)}<input name="name" required autocomplete="name"></label>
+    <label>${esc(L.rsvpGuests)}<input name="guests" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+    <label>${esc(L.rsvpNote)}<small>${esc(L.rsvpOptional)}</small><textarea name="note" rows="2"></textarea></label>
+    <button class="btn" type="submit">${esc(L.rsvpSend)}</button></form>`; },
+  gallery:  (s) => { const real = s.items.filter((g) => g.src), L = data.langs[code]; let n = -1;
+    return `<div class="gallery">${(real.length ? real : s.items).map((g) => g.src
+      ? `<button class="g" type="button" data-i="${++n}" aria-label="${esc(g.alt || g.caption || "Photo")}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" width="800" height="600" loading="lazy" style="object-position:${esc(g.focus || "50% 50%")}"></button>`
+      : `<div class="g empty">${esc(L.emptyPhoto)}</div>`).join("")}</div>`; },
+  faq:      (s) => s.items.map((q) => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join(""),
+};
+
+function render() {
+  const L = data.langs[code];
+  document.documentElement.lang = code;
+  document.title = L.title;
+  $("kicker").textContent = L.kicker; $("title").textContent = L.title; $("tagline").textContent = L.tagline;
+  const hidePlace = data.revealPlaceHours > 0 && phase() === "before" && Date.now() < startMs - data.revealPlaceHours * 36e5;
+  $("date").textContent = L.dateText; $("place").textContent = hidePlace ? L.placeHidden : L.placeText; $("skip").textContent = L.skip; $("size").setAttribute("aria-label", L.sizeLabel); $("size").title = L.sizeLabel;
+  const href = data.whatsapp ? `https://wa.me/${data.whatsapp.replace(/\D/g, "")}` : data.action;
+  for (const id of ["cta", "cta2"]) { $(id).textContent = L.actionLabel; $(id).href = href; }
+  $("map").hidden = !data.mapQuery || hidePlace; if (data.mapQuery && !hidePlace) { $("map").textContent = L.directionsLabel; $("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(data.mapQuery); }
+  $("cal").textContent = L.calLabel; $("share").textContent = L.shareLabel;
+  $("cal").hidden = !F.calendar; $("share").hidden = !F.share; $("count").hidden = !F.countdown;
+  $("date").hidden = !L.dateText;
+  const hero = $("hero"); hero.replaceChildren(); hero.hidden = !data.hero.src && data.hero.hide;
+  if (data.hero.src) { const i = new Image(); i.src = data.hero.src; i.alt = data.hero.alt; i.width = 1280; i.height = 720; hero.appendChild(i); }
+  else hero.textContent = L.photoHint;
+  $("sections").innerHTML = L.sections.map((s) => `<section class="reveal${s.type === "rsvp" ? " hide-after" : ""}"><h2>${esc(s.title)}</h2>${renderers[s.type](s)}</section>`).join("");
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  wireRsvp(); wireGallery(); tick();
+  if (codes.length > 1) { $("lang").hidden = false; $("lang").textContent = data.langs[codes[(codes.indexOf(code) + 1) % codes.length]].label; }
+}
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$("lang").onclick = () => { code = codes[(codes.indexOf(code) + 1) % codes.length]; render(); };
+
+// Time states: before, during and after look different. Add ?phase=before, during or after to the address to preview each.
+const startMs = new Date(data.start).getTime(), endMs = startMs + data.hours * 36e5;
+function phase() {
+  const o = new URLSearchParams(location.search).get("phase");
+  if (["before", "during", "after"].includes(o)) return o;
+  const n = Date.now(); return n < startMs ? "before" : n <= endMs ? "during" : "after";
+}
+function tick() {
+  if (!F.countdown) return;
+  const L = data.langs[code], ph = phase(), box = $("count"), d = startMs - Date.now();
+  document.body.dataset.phase = ph;
+  if (ph === "after") { box.innerHTML = `<span class="thanks">${esc(L.after)}</span>`; if (L.afterTagline) $("tagline").textContent = L.afterTagline; return; }
+  if (ph === "during") { box.textContent = L.during; return; }
+  const p = (n) => String(n).padStart(2, "0");
+  box.innerHTML = `<div><b>${Math.floor(d / 864e5)}</b>${esc(L.days)}</div><div><b>${p(Math.floor(d / 36e5) % 24)}</b>${esc(L.hoursLabel)}</div><div><b>${p(Math.floor(d / 6e4) % 60)}</b>${esc(L.min)}</div>`;
+}
+
+// Add to calendar: builds an .ics file in the browser. No server, no account.
+$("cal").onclick = () => {
+  const L = data.langs[code], f = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "").slice(0, 15);
+  const off = (ms) => { const d = new Date(ms); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`; };
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//doeazy//invite//EN", "BEGIN:VEVENT", `UID:${startMs}@doeazy`, `DTSTAMP:${f(Date.now())}Z`,
+    `DTSTART:${off(startMs)}`, `DTEND:${off(endMs)}`, `SUMMARY:${L.title.replace(/[,;]/g, " ")}`, `LOCATION:${L.placeText.replace(/[,;]/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "event.ics"; a.click(); URL.revokeObjectURL(a.href);
+};
+
+// Text size: cycles 100%, 118%, 136% for easier reading.
+let sizeStep = 0;
+$("size").onclick = () => { sizeStep = (sizeStep + 1) % 3; document.documentElement.style.fontSize = ["100%", "118%", "136%"][sizeStep]; };
+
+// Small message at the bottom of the screen.
+function toast(text) { const el = $("toast"); el.textContent = text; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2200); }
+
+// Share: the phone's share sheet, or copy the link.
+$("share").onclick = async () => {
+  const L = data.langs[code];
+  try { if (navigator.share) { await navigator.share({ title: L.title, url: location.href }); return; } await navigator.clipboard.writeText(location.href); } catch {}
+  toast(L.copied);
+};
+
+// Gallery lightbox: native <dialog>, keyboard and button controls, nothing to download.
+let gal = [], gi = 0;
+function openPhoto(i) {
+  gi = (i + gal.length) % gal.length; const g = gal[gi];
+  $("lbimg").src = g.full || g.src; $("lbimg").alt = g.alt || ""; $("lbcap").textContent = g.caption || "";
+  if (!$("lb").open) $("lb").showModal();
+}
+function wireGallery() {
+  const L = data.langs[code];
+  gal = L.sections.filter((s) => s.type === "gallery").flatMap((s) => s.items.filter((g) => g.src));
+  $("lbp").textContent = "‹ " + L.lbPrev; $("lbn").textContent = L.lbNext + " ›"; $("lbx").textContent = L.lbClose;
+  document.querySelectorAll(".g[data-i]").forEach((b) => (b.onclick = () => openPhoto(+b.dataset.i)));
+}
+$("lbp").onclick = () => openPhoto(gi - 1); $("lbn").onclick = () => openPhoto(gi + 1); $("lbx").onclick = () => $("lb").close();
+$("lb").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") openPhoto(gi - 1); if (e.key === "ArrowRight") openPhoto(gi + 1); });
+
+// RSVP: no server. Builds a message and opens WhatsApp or email to the host; with neither, copies it.
+function wireRsvp() {
+  const f = $("rsvp"); if (!f) return;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const L = data.langs[code], v = Object.fromEntries(new FormData(f));
+    const msg = L.rsvpTemplate.replace("{title}", L.title).replace("{name}", v.name).replace("{guests}", v.guests).replace("{note}", v.note || "").trim();
+    const num = (data.whatsapp || "").replace(/\D/g, "");
+    if (num) window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    else if (data.email) location.href = `mailto:${data.email}?subject=${encodeURIComponent(L.title)}&body=${encodeURIComponent(msg)}`;
+    else { try { await navigator.clipboard.writeText(msg); } catch {} toast(L.rsvpCopied); }
+  };
+}
+
+render(); tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
