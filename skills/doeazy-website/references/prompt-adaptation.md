@@ -106,7 +106,7 @@ Protocol:
 | Wedding | Multi-event tabs, travel help, dress code, bilingual toggle |
 | Any | Add to calendar, share button, QR-friendly short link |
 
-Offer two or three, specific to this site, one line each. Each must work on a static site: no photo uploads, guestbooks, "messages from friends", live walls or comment boxes. Use a link to a chat group or the organiser's own form instead.
+Offer two or three, specific to this site, one line each. Each must work on a static site: no photo uploads by visitors (the host's own photos are welcome), guestbooks, "messages from friends", live walls or comment boxes. Use a link to a chat group or the organiser's own form instead.
 
 ## 8. Keep the brief honest
 

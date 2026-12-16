@@ -37,6 +37,8 @@ Then ask: *"Create a birthday website for Sam, playful, with a countdown."*
 | Blueprints | 29 use cases: celebrations, campus events, learning and community events, personal and business pages |
 | Listening | Reads signals in the prompt (tone, audience, culture, deadline) and adapts the style and modules |
 | Adding later | A protocol for follow-ups such as "add a schedule", "make it Tamil", "more elegant" |
+| Photos | Encourages users to send sharp originals, prepares them for quality and speed, designs around them (photo-led hero, palette from the photo, lightbox gallery) |
+| Motion | Lightweight animation: `transform` and `opacity` only, CSS first, respects reduced motion |
 | UX insight | Phone-first context, time-aware states, privacy on public links, share previews |
 | Limits | Static only, 1–5 pages, local assets, no backend |
 | Self-check | Pass/fail list run before the result is shown |
@@ -51,6 +53,7 @@ doeazy-skills/
 │       └── references/
 │           ├── design-playbook.md
 │           ├── ui-components.md
+│           ├── images-and-motion.md
 │           ├── use-cases.md
 │           ├── prompt-adaptation.md
 │           └── ux-insights.md

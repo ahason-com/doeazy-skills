@@ -52,6 +52,7 @@ User named a style or colours? Use theirs.
 - Enough to build a good first version? **Build now**, mark guesses in an "Assumed" line, ask at most one question.
 - A critical fact is missing (date, venue, register link)? Use a clearly labelled placeholder. Never invent names, dates, venues, speakers, prizes or contacts.
 - Which facts each use case needs: [references/use-cases.md](references/use-cases.md).
+- **Encourage photos in the same message.** Say what to send and why: "Send 1 photo for the top of the page and 4 to 6 for the gallery. Send originals, in WhatsApp as Document so they stay sharp. No photos yet? I'll design without and you can add them later." Ask consent before showing people's faces.
 
 ## 4. Limits (never break)
 
@@ -76,6 +77,7 @@ Build from modules, not from a fixed page. Choose a hero, one signature effect, 
 
 - Use cases, blueprints and presets: [references/use-cases.md](references/use-cases.md), [references/design-playbook.md](references/design-playbook.md)
 - Components, effects and starter code: [references/ui-components.md](references/ui-components.md)
+- User photos, image quality, galleries and lightweight animation: [references/images-and-motion.md](references/images-and-motion.md)
 
 ## 6. Design principles
 
@@ -85,8 +87,8 @@ Build from modules, not from a fixed page. Choose a hero, one signature effect, 
 4. **Hierarchy.** One heading per screen, short text, one main action.
 5. **Deliberate type.** A clear scale, at most two clearly different families, 65 to 75 characters per line, tabular numerals for dates.
 6. **Real content.** Warm, specific copy from the user's facts. No lorem ipsum. Never invent testimonials, reviews, statistics, awards or ceremonies.
-7. **Motion with purpose.** Reveal, countdown, hover. Honour `prefers-reduced-motion`.
-8. **Imagery.** The user's photos if given, else gradients, patterns and SVG art.
+7. **Light motion with purpose.** Reveal, countdown, hover, press feedback. `transform` and `opacity` only, CSS first, one signature effect. Honour `prefers-reduced-motion`.
+8. **Photos first.** The user's own photos make the page personal, so ask for them early and design around them (photo-led hero, palette drawn from the photo, rich gallery). No photos yet? Use gradients, patterns and SVG art, and invite them to add photos any time.
 9. **Accessible.** Contrast, `alt` text, 16 px text, 44 px tap targets, one `h1`.
 
 ## 7. UX rules (details in ux-insights)
@@ -107,6 +109,9 @@ More: [references/ux-insights.md](references/ux-insights.md).
 - Fonts bundled locally. No analytics or third-party scripts.
 - Small components. **All editable text, dates and lists in one `content` file** so later changes are one-line edits.
 - Share-ready `<head>`: title, description, theme colour.
+- **Image slots in the `content` file** (hero, gallery, logos, people) with `alt`, caption and focal point. A missing photo shows a tidy labelled slot, never a broken image.
+- Prepare each user photo: fix rotation, remove location metadata, make 2 to 3 widths, modern format, set `width` and `height`, lazy-load below the first screen, use a blur or colour placeholder. Hero up to about 200 KB.
+- Animation is light: CSS and a few lines of script, no heavy library for one effect.
 
 ## 9. Self-check before showing
 
@@ -117,6 +122,8 @@ More: [references/ux-insights.md](references/ux-insights.md).
 | Contrast | Body text readable on every background |
 | Layout | No horizontal scroll at 360 px |
 | Assets | All local, all referenced files exist |
+| Photos | Sharp, not stretched, right crop and focal point, no jump while loading, no location data left in files |
+| Motion | Smooth, only `transform` and `opacity`, calm with reduced motion, nothing hidden behind an animation |
 | Limits | No submitting form, no backend, no external script |
 | Time states | Passed-date behaviour handled |
 | Privacy | No sensitive detail added that the user did not ask to show |
@@ -125,13 +132,15 @@ More: [references/ux-insights.md](references/ux-insights.md).
 
 1. The brief (short block), with an "Assumed" line.
 2. What was built, 2 to 3 bullets.
-3. **2 or 3 smart add-ons** chosen for this site, each one line and each **buildable within the limits** (no photo uploads, guestbooks, live walls, comment boxes or anything that stores visitor data) (for example, for a kids' party: "add a map and parking note", "add a gift-wish list link", "make a Hindi version").
-4. One question: what to change or add.
+3. **2 or 3 smart add-ons** chosen for this site, each one line and each **buildable within the limits** (no photo uploads by visitors, guestbooks, live walls, comment boxes or anything that stores visitor data) (for example, for a kids' party: "add a map and parking note", "add a gift-wish list link", "make a Hindi version").
+4. **A photo invitation** when slots are empty or thin: which photos would lift the page most, and how to send them sharp.
+5. One question: what to change or add.
 
 ## 11. When the user adds or changes something later
 
 | They say | You do |
 | :--- | :--- |
+| "Here are my photos" | Fill the image slots, pick the hero, draw the accent from it, set focal points, build the gallery, and say which photos were small or soft |
 | "Add X" (section, page, feature) | Add a module, add its data to `content`, keep everything else identical |
 | "More elegant, younger, bolder" | Shift tokens first (colour, type, spacing, motion), structure last |
 | "In another language" | Bilingual content with a toggle, matching bundled font |
