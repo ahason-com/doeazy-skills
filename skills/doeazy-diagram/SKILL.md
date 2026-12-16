@@ -3,10 +3,10 @@ name: doeazy-diagram
 description: Designs clear diagrams from a short chat prompt or from the user's notes and code - flow charts, component and architecture diagrams, sequence diagrams, state machines, entity-relationship diagrams, timelines, org charts, mind maps and network or deployment views - as Mermaid text, SVG or PNG. Use when the user asks to draw, explain or document a process or system. Works with no upload to any service. Follow doeazy-design-core first.
 license: MIT
 metadata:
-  version: "0.2"
+  version: "0.3"
 ---
 
-# Doeazy Diagram (v0.2)
+# Doeazy Diagram (v0.3)
 
 A diagram is for one reader and one question. Draw the smallest picture that answers it. Follow [`doeazy-design-core`](../doeazy-design-core/SKILL.md) for the method, safety rules and export steps.
 
@@ -101,61 +101,7 @@ Default: give Mermaid (so the user can edit) and, when tools are available, also
 
 ## 6. Mermaid starters
 
-Flowchart:
-
-```mermaid
-flowchart LR
-  A[Start] --> B{Valid input?}
-  B -- yes --> C[Process]
-  B -- no --> D[Show error]
-  C --> E[(Save)]
-```
-
-Sequence:
-
-```mermaid
-sequenceDiagram
-  participant U as User
-  participant A as App
-  participant S as Server
-  U->>A: Tap "Publish"
-  A->>S: POST /sites
-  S-->>A: 201 Created
-  A-->>U: Show link
-```
-
-Component view:
-
-```mermaid
-flowchart TB
-  subgraph Client
-    W[Web app]
-  end
-  subgraph Backend
-    API[API] --> DB[(Database)]
-  end
-  W --> API
-```
-
-State:
-
-```mermaid
-stateDiagram-v2
-  [*] --> Draft
-  Draft --> Published: publish
-  Published --> Draft: unpublish
-  Published --> [*]: delete
-```
-
-ER:
-
-```mermaid
-erDiagram
-  USER ||--o{ SITE : owns
-  SITE ||--|{ PAGE : has
-```
-
-Check syntax before delivering. When tools are available, render it. In chat only, keep it simple, since small syntax errors break the whole diagram.
+Flowchart, sequence, component, state and ER starters: [assets/mermaid-starters.md](assets/mermaid-starters.md). Check syntax before delivering and render when tools are available. In chat only, keep it simple: one small syntax error breaks the whole diagram.
 
 ## 7. Turning input into a diagram
 
@@ -193,7 +139,7 @@ Add a one to three line description under every diagram (what it shows, the main
 - A **sequence view** to go with a component view (or the reverse).
 - A **before and after** pair.
 - A **one-sentence caption** and alt text.
-- A **slide-ready or poster version** (see `doeazy-poster`).
+- A **slide-ready or poster version** (see `doeazy-poster-card`).
 - A **legend** or **glossary** when the audience is new.
 
 ## 10. Follow-ups

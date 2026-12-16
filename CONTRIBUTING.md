@@ -10,7 +10,7 @@ Thanks for helping. Small, focused pull requests are easiest to review.
 | New site blueprint | Same file, section "Page blueprints" |
 | Better wording or rules | `skills/doeazy-website/SKILL.md` |
 | Shared design rules (type, colour, export) | `skills/doeazy-design-core/` |
-| Poster, card, resume, album, 3D gift or diagram rules | `skills/doeazy-<name>/SKILL.md` |
+| Poster, card or diagram rules | `skills/doeazy-<name>/SKILL.md` |
 | New skill | `skills/doeazy-<name>/SKILL.md`, and add a row to the routing table in `doeazy-design-core` |
 
 ## Skill rules

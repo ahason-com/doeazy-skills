@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card</title>
+<style>
+  /* Tokens: change these for a restyle. Set --w and --h (and @page size) for another card size. */
+  :root {
+    --w: 127mm; --h: 178mm;               /* 5 x 7 in. Business card: 90mm x 50mm */
+    --bg: #fff7ed; --ink: #1c1917; --accent: #c2410c; --muted: #78716c;
+    --display: Georgia, "Times New Roman", serif;
+    --body: system-ui, "Segoe UI", Arial, sans-serif;
+  }
+  @page { size: 127mm 178mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e7e5e4; font-family: var(--body); color: var(--ink); }
+  .page {
+    width: var(--w); height: var(--h); margin: 12px auto; background: var(--bg);
+    padding: 12mm; display: flex; flex-direction: column; justify-content: center; text-align: center;
+    position: relative; overflow: hidden; break-after: page;
+  }
+  .page::before { content: ""; position: absolute; inset: 5mm; border: .4mm solid var(--accent); opacity: .5; pointer-events: none; }
+  h1 { font-family: var(--display); font-size: 34pt; line-height: 1.05; margin: 0 0 6mm; }
+  h2 { font-family: var(--display); font-size: 20pt; margin: 0 0 4mm; color: var(--accent); }
+  p  { font-size: 12pt; line-height: 1.5; margin: 0 0 3mm; }
+  .kicker { letter-spacing: .2em; text-transform: uppercase; font-size: 9pt; color: var(--muted); margin-bottom: 6mm; }
+  .slot { width: 60mm; height: 60mm; margin: 0 auto 6mm; border-radius: 50%; background: #e7e5e4; display: grid; place-items: center; color: var(--muted); font-size: 9pt; overflow: hidden; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .qr { width: 24mm; height: 24mm; margin: 4mm auto 0; background: #fff; border: 1px dashed var(--muted); display: grid; place-items: center; font-size: 7pt; color: var(--muted); }
+  @media print { body { background: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============ CONTENT: edit only this block, then the tokens above ============
+  occasion : OCCASION
+  names    : NAME(S)
+  message  : One personal line from the sender, in the user's own words.
+  date/place (invitations only) : DATE, TIME, VENUE   (placeholders until the user gives them)
+  photo    : assets/photo.jpg (optional, the grey slot shows when missing)
+  Side 1 = front, side 2 = inside or back. Print single-sided; fold marks are not printed.
+============================================================================= -->
+
+<section class="page" aria-label="Front">
+  <div class="kicker">OCCASION</div>
+  <div class="slot">Photo slot</div>
+  <h1>NAME(S)</h1>
+  <p>A short line that sets the tone.</p>
+</section>
+
+<section class="page" aria-label="Inside">
+  <h2>DATE, TIME</h2>
+  <p>VENUE OR ONLINE</p>
+  <p>One personal line from the sender, in the user's own words.</p>
+  <div class="qr">QR (optional)</div>
+</section>
+
+</body>
+</html>

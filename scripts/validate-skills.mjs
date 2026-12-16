@@ -73,7 +73,7 @@ const tokenRe = /(ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|----
 for (const f of walk(root)) {
   if (!f.endsWith(".md")) continue;
   const rel = f.slice(root.length + 1).replace(/\\/g, "/");
-  if (rel.startsWith("examples/")) continue;
+  if (rel.startsWith("examples/") || rel.startsWith("archive/")) continue;
   const text = readFileSync(f, "utf8");
   const fenced = text.replace(/```[\s\S]*?```/g, "");
   for (const m of fenced.matchAll(/\]\(([^)\s]+)\)/g)) {

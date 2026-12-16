@@ -88,3 +88,14 @@ Every skill states what it never does (fake official documents, invented facts, 
 - [ ] Any new claim about a competitor or the market cites a source and a confidence level
 - [ ] Works with no upload and produces local files
 - [ ] CHANGELOG entry added
+
+## Added in 0.3
+
+| Rule | Why |
+| :--- | :--- |
+| Every skill that makes a file ships a **starter** in `assets/` (content block on top, tokens as variables, named image slots) | Output starts from working code, not from prose |
+| Keep each `SKILL.md` under about 120 lines; move detail to `references/` or `assets/` | Smaller context, better instruction following |
+| **Build first**, show the brief with the result | No interview before value |
+| Platform limits (hosting, stack) go in a profile file, not in the skill body | The skill works standalone |
+| A skill is added or restored only after it beats no skill in [`evals/prompts.md`](../evals/prompts.md) | Proof over plausibility |
+| Untested skills live in `archive/` | `skills/` only holds what is trusted |

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVENT TITLE</title>
+<meta name="description" content="One line that says what, when and where.">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:title" content="EVENT TITLE">
+<meta property="og:description" content="One line that says what, when and where.">
+<meta property="og:image" content="assets/share.jpg"><!-- 1200x630, optional -->
+<style>
+  /* Tokens: change these first when the user asks for a different feel. */
+  :root {
+    --bg:#0f172a; --surface:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --accent:#22d3ee; --on-accent:#0f172a;
+    --display: system-ui, "Segoe UI", Arial, sans-serif; --body: system-ui, "Segoe UI", Arial, sans-serif;
+    --space: clamp(1.25rem, 4vw, 3rem); --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--body); }
+  main { max-width: 64rem; margin: 0 auto; padding: 0 var(--space); }
+  section { padding: calc(var(--space) * 1.5) 0; }
+  h1 { font: 800 clamp(2.5rem, 9vw, 5.5rem)/1 var(--display); margin: 0 0 .5rem; }
+  h2 { font: 700 1.75rem/1.2 var(--display); margin: 0 0 1rem; }
+  p, li { max-width: 65ch; }
+  .hero { min-height: 92vh; display: grid; align-content: center; gap: 1rem; }
+  .kicker { color: var(--accent); letter-spacing: .15em; text-transform: uppercase; font-weight: 600; font-size: .85rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); padding: .9rem 1.5rem; min-height: 44px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s; }
+  .btn:active { transform: scale(.97); }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; }
+  .count { display: flex; gap: 1rem; font-variant-numeric: tabular-nums; }
+  .count b { display: block; font-size: 2rem; }
+  .slot { aspect-ratio: 16/9; border-radius: var(--radius); background: var(--surface); display: grid; place-items: center; color: var(--muted); overflow: hidden; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+  .sticky { position: fixed; inset: auto 0 0 0; padding: .75rem var(--space); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); text-align: center; }
+  body { padding-bottom: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============ CONTENT: all editable text lives here. Later changes are one-line edits. ============ -->
+<script>
+  const content = {
+    kicker: "OCCASION OR ORGANISER",
+    title: "EVENT TITLE",
+    tagline: "One warm sentence in the user's own words.",
+    start: "2027-01-01T18:00:00",              // ISO date; replace with the user's date (placeholder)
+    dateText: "DAY, DATE, TIME",
+    place: "VENUE OR ONLINE",
+    action: { label: "RSVP on WhatsApp", href: "https://wa.me/" },   // wa.me, mailto:, tel: or the organiser's own form link
+    hero: { src: "", alt: "Describe the photo" },                    // "" shows a tidy slot
+    sections: [
+      { title: "What to expect", items: ["Point one", "Point two", "Point three"] },
+      { title: "Details", items: ["Dress code or what to bring", "Parking or travel note", "Contact"] }
+    ]
+  };
+</script>
+
+<header class="hero">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p id="tagline"></p>
+  <div class="facts"><span id="date"></span><span id="place"></span></div>
+  <div class="count" id="count" aria-live="off"></div>
+  <p><a class="btn" id="cta"></a></p>
+  <div class="slot" id="hero"></div>
+</header>
+
+<div id="sections"></div>
+</main>
+<div class="sticky"><a class="btn" id="cta2"></a></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  $("kicker").textContent = content.kicker;
+  $("title").textContent = content.title;
+  document.title = content.title;
+  $("tagline").textContent = content.tagline;
+  $("date").textContent = content.dateText;
+  $("place").textContent = content.place;
+  for (const id of ["cta", "cta2"]) { $(id).textContent = content.action.label; $(id).href = content.action.href; }
+
+  const hero = $("hero");
+  if (content.hero.src) { const i = new Image(); i.src = content.hero.src; i.alt = content.hero.alt; i.width = 1280; i.height = 720; hero.appendChild(i); }
+  else hero.textContent = "Photo slot: send a photo to fill this";
+
+  $("sections").innerHTML = content.sections.map((s) =>
+    `<section class="reveal"><h2>${s.title}</h2><div class="cards">` +
+    s.items.map((t) => `<div class="card">${t}</div>`).join("") + `</div></section>`).join("");
+
+  // Time states: before, during and after the event look different.
+  const end = new Date(content.start).getTime();
+  const box = $("count");
+  const tick = () => {
+    const d = end - Date.now();
+    if (d <= 0) { box.textContent = "Happening now or finished. Thank you!"; return; }
+    const p = (n) => String(n).padStart(2, "0");
+    const days = Math.floor(d / 864e5), h = Math.floor(d / 36e5) % 24, m = Math.floor(d / 6e4) % 60;
+    box.innerHTML = `<div><b>${days}</b>days</div><div><b>${p(h)}</b>hours</div><div><b>${p(m)}</b>min</div>`;
+  };
+  tick(); setInterval(tick, 30000);
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d">
+  <title id="t">Event title goes here</title>
+  <desc id="d">Poster for EVENT TITLE on DATE at VENUE. Replace this text with the real content.</desc>
+
+  <!-- ============ CONTENT: edit only this block and the tokens below ============ -->
+  <!-- title   : EVENT TITLE        (1 to 6 words)
+       kicker  : ORGANISER OR OCCASION
+       date    : DAY, DATE, TIME     (placeholder until the user gives it)
+       place   : VENUE OR ONLINE
+       action  : ONE CALL TO ACTION  (for example: Scan to register)
+       photo   : assets/hero.jpg      (optional; the grey slot shows when missing) -->
+
+  <defs>
+    <!-- Tokens: change these for a restyle. Fonts: use families the user may use; embed or outline for print. -->
+    <style>
+      :root { --bg:#0f172a; --ink:#f8fafc; --accent:#22d3ee; --muted:#94a3b8; }
+      .bg    { fill: var(--bg); }
+      .ink   { fill: var(--ink); }
+      .acc   { fill: var(--accent); }
+      .muted { fill: var(--muted); }
+      .kicker{ font: 600 30px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .18em; }
+      .title { font: 800 150px/1 system-ui, "Segoe UI", Arial, sans-serif; }
+      .fact  { font: 700 46px/1.2 system-ui, "Segoe UI", Arial, sans-serif; }
+      .small { font: 400 28px/1.4 system-ui, "Segoe UI", Arial, sans-serif; }
+      .cta   { font: 800 40px/1 system-ui, "Segoe UI", Arial, sans-serif; }
+    </style>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity=".95"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1080" height="1350"/>
+
+  <!-- Image slot: replace the rect with <image href="assets/hero.jpg" .../> and keep the fade for text contrast -->
+  <g id="photo-slot">
+    <rect x="0" y="0" width="1080" height="760" fill="#1e293b"/>
+    <text x="540" y="390" text-anchor="middle" class="small muted">Photo slot (optional)</text>
+    <rect x="0" y="360" width="1080" height="400" fill="url(#fade)"/>
+  </g>
+
+  <!-- Safe area: keep everything inside 80 px of every edge -->
+  <text x="80" y="140" class="kicker acc">ORGANISER OR OCCASION</text>
+  <rect x="80" y="170" width="120" height="8" class="acc"/>
+
+  <text x="80" y="760" class="title ink">EVENT</text>
+  <text x="80" y="910" class="title acc">TITLE</text>
+
+  <text x="80" y="1030" class="fact ink">DAY, DATE, TIME</text>
+  <text x="80" y="1090" class="fact ink">VENUE OR ONLINE</text>
+
+  <g id="cta">
+    <rect x="80" y="1150" width="520" height="96" rx="48" class="acc"/>
+    <text x="340" y="1210" text-anchor="middle" class="cta" fill="#0f172a">ONE CALL TO ACTION</text>
+  </g>
+  <text x="80" y="1300" class="small muted">Details, credits or short link</text>
+</svg>

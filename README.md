@@ -1,6 +1,6 @@
 # doeazy-skills
 
-Open-source AI skills that turn a chat prompt into finished designs: websites, posters, cards, resumes, photo albums, 3D gifts and diagrams.
+Open-source AI skills that turn a chat prompt into finished designs: websites, posters, cards and diagrams.
 
 > Describe it in chat. Get a finished design. No upload needed.
 
@@ -16,14 +16,12 @@ Your prompt ──► AI assistant + doeazy skill ──► Designed static webs
 | :--- | :--- | :--- | :--- |
 | `doeazy-design-core` | The shared method: routing, brief, assets, quality, safety, export | Used by all skills | [`skills/doeazy-design-core`](skills/doeazy-design-core/SKILL.md) |
 | `doeazy-website` | Static websites: birthday and event invites, symposiums, workshops, weddings, simple personal and business pages | HTML, CSS, JS site | [`skills/doeazy-website`](skills/doeazy-website/SKILL.md) |
-| `doeazy-poster` | Posters, flyers, banners, notices, social posts and stories | SVG, PDF, PNG | [`skills/doeazy-poster`](skills/doeazy-poster/SKILL.md) |
-| `doeazy-card` | Greeting, invitation, thank-you and business cards, name tags, tickets | SVG, PDF, PNG | [`skills/doeazy-card`](skills/doeazy-card/SKILL.md) |
-| `doeazy-resume` | Resumes and CVs from the user's own facts, tailored on request | HTML to PDF, text | [`skills/doeazy-resume`](skills/doeazy-resume/SKILL.md) |
-| `doeazy-photo-album` | Photo books, collages, memory pages, web galleries | PDF pages, PNG, HTML | [`skills/doeazy-photo-album`](skills/doeazy-photo-album/SKILL.md) |
-| `doeazy-3d-gift` | Personalised gifts with a 3D preview, print templates, printable models | HTML 3D, dieline, STL or 3MF | [`skills/doeazy-3d-gift`](skills/doeazy-3d-gift/SKILL.md) |
+| `doeazy-poster-card` | Posters, flyers, social posts and stories; greeting, invitation and business cards, name tags, tickets | SVG, HTML, PDF, PNG | [`skills/doeazy-poster-card`](skills/doeazy-poster-card/SKILL.md) |
 | `doeazy-diagram` | Flow, component, sequence, state, ER diagrams, timelines | Mermaid, SVG, PNG | [`skills/doeazy-diagram`](skills/doeazy-diagram/SKILL.md) |
 
-Start with `doeazy-design-core`: it picks the right skill and applies the shared rules.
+Start with `doeazy-design-core`: it picks the right skill and applies the shared rules. Each skill ships a **starter file** in `assets/`, so output starts from working code. Resume, photo album and 3D gift skills are in [`archive/`](archive/README.md) until tested.
+
+**Proof:** [`evals/prompts.md`](evals/prompts.md) compares each skill against a plain prompt with no skill. Not yet run.
 
 ## Works without any upload
 
@@ -82,17 +80,20 @@ doeazy-skills/
 │   │   ├── SKILL.md
 │   │   └── references/ (brief-schema, visual-language, design-directions,
 │   │                    design-kit, print-and-export, share-channels,
-│   │                    accessibility, use-case-catalogue)
+│   │                    accessibility, use-case-catalogue,
+│   │                    listen-and-followups)
 │   ├── doeazy-website/
 │   │   ├── SKILL.md
+│   │   ├── assets/starter.html
 │   │   └── references/ (design-playbook, ui-components, images-and-motion,
-│   │                    use-cases, prompt-adaptation, ux-insights)
-│   ├── doeazy-poster/SKILL.md
-│   ├── doeazy-card/SKILL.md
-│   ├── doeazy-resume/SKILL.md
-│   ├── doeazy-photo-album/SKILL.md
-│   ├── doeazy-3d-gift/SKILL.md
+│   │                    use-cases, prompt-adaptation, ux-insights,
+│   │                    doeazy-profile)
+│   ├── doeazy-poster-card/
+│   │   ├── SKILL.md
+│   │   └── assets/ (poster.svg, card.html)
 │   └── doeazy-diagram/SKILL.md
+├── archive/skills/          (resume, photo-album, 3d-gift, old poster and card)
+├── evals/prompts.md
 ├── examples/
 │   ├── birthday-playful/    (Vite + React sample)
 │   └── symposium-tech/      (Vite + React sample)
